@@ -1,0 +1,12 @@
+#pragma once
+#include "effect.h"
+
+class EnemySlashEffect : public Effect
+{
+public:
+	EnemySlashEffect();
+	~EnemySlashEffect();
+	void Process() override;
+	void Draw(MATRIX mView) override;
+};
+

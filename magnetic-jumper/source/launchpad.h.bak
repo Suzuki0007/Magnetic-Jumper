@@ -1,0 +1,53 @@
+#pragma once
+#include "charabase.h"
+
+namespace
+{
+	static constexpr auto UP_LAUNCH_PAD = 0;    // 上向き発射台
+	static constexpr auto DOWN_LAUNCH_PAD = 1;  // 下向き発射台
+	static constexpr auto RIGHT_LAUNCH_PAD = 3; // 右向き発射台
+	static constexpr auto LEFT_LAUNCH_PAD = 2;  // 左向き発射台
+}
+
+namespace
+{
+	static constexpr auto CG_LAUNCH_PAD = 4;    // 上向き発射台画像
+}
+
+class LaunchPad : public CharaBase
+{
+public:
+	LaunchPad();             // コンストラクタ
+	virtual ~LaunchPad();       // デストラクタ
+
+	virtual void Input() override;		// 入力
+	virtual void Process()override;          // 計算
+	virtual void Draw(MATRIX mView)override;// 描画
+
+	// プレイヤーが当たった瞬間に呼ぶ（発動アニメを1周だけ再生）
+	void OnTriggered();
+
+protected:
+	// 画像ハンドル（ユニーク6枚）
+	int _hIdle[3] = { -1, -1, -1 }; // Lpad1..3
+	int _hShot[3] = { -1, -1, -1 }; // LPadS1..3
+
+	// 再生シーケンス（インデックス参照: 0,1,2,1,0）
+	int _seq[5] = { 0, 1, 2, 1, 0 };
+
+	// アニメ制御
+	bool _playingShot; // 発動アニメ再生中
+	int  _frameIndex;     // 0..4
+	int  _tick;     // 経過フレーム
+	int  _frameTicks;     // 1コマ表示フレーム数（好みで調整）
+
+	// 描画サイズ（画像サイズ取得して保持）
+	int  _drawW;
+	int  _drawH;
+
+	SoundItemSE* _seTrigger; // 発動SE
+
+	int _cgLaunchPad[CG_LAUNCH_PAD]; // 発射台画像のハンドル
+};
+
+

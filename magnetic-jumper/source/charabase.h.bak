@@ -1,0 +1,191 @@
+#pragma once
+#include "DxLib.h"
+#include "mymath.h"
+#include "mapdata.h"
+#include "sounditemse.h"
+
+namespace
+{
+	static constexpr auto PT_PLAYER_STAND = 0;			// プレイヤのスタンドモーションID(0～41)
+	static constexpr auto PT_PLAYER_WALK = 51;			// プレイヤーの歩きモーションID(50～74)
+	static constexpr auto PT_PLAYER_DASH = 90;			// プレイヤーのダッシュモーションID(80～111)
+	static constexpr auto PT_PLAYER_JUMP_UP = 120;		// プレイヤーのジャンプ上昇モーションID(120～140)
+	static constexpr auto PT_PLAYER_JUMP_DOWN = 150;	// プレイヤーのジャンプ降下モーションID(140～160)
+	static constexpr auto PT_PLAYER_DAMAGED = 180;		// プレイヤーのダメージモーションID(160～181)
+	static constexpr auto PT_PLAYER_KICK_1 = 210;		// プレイヤーのキックまでのモーションID(190～194)
+	static constexpr auto PT_PLAYER_KICK_2 = 225;		// プレイヤーのキック中のモーションID(200～207)
+	static constexpr auto PT_PLAYER_KICk_3 = 240;		// プレイヤーのキック後のモーションID(210～217)
+	static constexpr auto _PT_PLAYER_ALLNUM_ = 250; // プレイヤーの最大モーションID
+
+	static constexpr auto PT_ENEMY_IDLE = 0;		// エネミーの待機モーションID(0～51)
+	static constexpr auto PT_ENEMY_ATTACK = 60;	// エネミーの攻撃モーションID(60～91)
+	static constexpr auto PT_ENEMY2_IDLE = 220;	// エネミー2の待機モーションID(200～299)
+	static constexpr auto PT_ENEMY2_ATTACK = 300;	// エネミー2の攻撃モーションID(300～399)
+	static constexpr auto PT_BOSS_IDLE = 500;	// ボスの待機モーションID(400～449)
+	static constexpr auto PT_BOSS_MOVE_SIDE = 600; // ボスの横移動モーションID(450～499)
+	static constexpr auto PT_BOSS_MOVE_UP = 700; // ボスの上移動モーションID(500～549)
+	static constexpr auto PT_BOSS_MOVE_DOWN = 800; // ボスの下移動モーションID(550～599)
+	static constexpr auto PT_BOSS_SLASH = 900; // ボスの斬撃モーションID(600～649)
+	static constexpr auto PT_BOSS_SHOT = 1000;	// ボスのショットモーションID(650～699)
+	static constexpr auto PT_BOSS_DAMAGE = 1100;	// ボスのショットモーションID(650～699)
+	static constexpr auto _PT_ENEMY_ALLNUM_ = 1200;	// エネミーの最大モーションID
+
+	static constexpr auto _PT_GIMMICK_ALLNUM_= 10;	// ギミック：ゴール
+
+}
+
+static constexpr auto PT_EFFECT_RUN = 40;			// ジャンプエフェクトのモーションID(220～227)
+static constexpr auto PT_EFFECT_JUMP = 42;		// ダッシュエフェクトのモーションID(230～235)
+static constexpr auto PT_EFFECT_LANDING = 44;		// 着地エフェクトのモーションID(240～243)
+static constexpr auto PT_EFFECT_DAMAGED = 46;		// ダメージエフェクトのモーションID(250～261)
+static constexpr auto PT_EFFECT_DASH = 47;			// ゴールエフェクトのモーションID(270～297)
+static constexpr auto PT_EFFECT_KICK = 49;			// キックエフェクトのモーションID(260～269)
+static constexpr auto PT_EFFECT_SHOT = 51;	// 弾エフェクトのモーションID(270～297)
+static constexpr auto PT_EFFECT_SLASH = 53;
+static constexpr auto PT_EFFECT_BOMB = 55;
+static constexpr auto PT_EFFECT_BOSSSHOT = 57; // 磁石エフェクトのモーションID(300～319)
+static constexpr auto PT_EFFECT_BOSSSTRIKE = 59; // 磁石エフェクトのモーションID(320～339)
+static constexpr auto PT_EFFECT_LIFE = 61; // ライフエフェクトのモーションID(340～349)
+static constexpr auto PT_EFFECT_SITEM = 63; // スコアアイテムエフェクトのモーションID(350～369)
+static constexpr auto _PT_EFFECT_ALLNUM_  = 200;	// エフェクトの最大モーションID
+
+class CharaBase
+{
+public:
+	CharaBase();			// コンストラクタ
+	virtual ~CharaBase();	// デストラクタ
+	virtual void Input();	// 入力
+	virtual void Process();	// 計算
+	virtual void Draw(MATRIX mView);	// 描画
+
+	VECTOR GetPos()			const { return _pos; }
+	auto GetType()			const { return _type; }	// キャラタイプを取得
+	auto GetX()				const { return _pos.x; }	// X軸の配置座標を取得
+	auto GetY()				const { return _pos.y; }	// Y軸の配置座標を取得
+	auto GetHX()			const { return _rect.x; }	// 当たり判定矩形のX座標を取得
+	auto GetHY()			const { return _rect.y; }	// 当たり判定矩形のY座標を取得
+	auto GetHH()			const { return _rect.h; }	// 当たり判定矩形の高さを取得
+	auto GetHW()			const { return _rect.w; }	// 当たり判定矩形の幅を取得
+	auto GetHP()			const { return _hp; }	// 体力を取得
+	auto GetMP()			const { return _mp; }	// 魔力を取得
+	auto GetMaxHP()			const { return _maxhp; }	// 最大体力を取得
+	auto GetMaxMP()			const { return _maxmp; }	// 最大魔力を取得
+	auto GetArrow()			const { return _arrow; }	// 向きを取得
+	auto GetMotId()			const { return _motId; }	// モーションIDを取得
+	auto GetMotCnt()		const { return _motcnt; }	// モーションカウンタを取得
+	auto GetAnimCnt()		const { return _animcnt; }	// アニメーションカウンタを取得
+	auto GetUseGravity()	const { return _useGravity; }	// 重力処理をするなら1, 落ちないなら0を取得
+	auto GetGravity()		const { return _gravity; }	// 重力による加速値を取得
+	auto GetStand()			const { return _stand; }	// 床に立っているなら1, 立っていないなら0を取得
+	auto GetUse()			const { return _use; } // 使用中かどうかを取得
+	auto GetSpeed()			const { return _speed; } // 移動速度を取得
+	auto GetHitBoxLeft()	const { return HitBoxLeft; }   // 当たり判定の左端を取得
+	auto GetHitBoxRight()	const { return HitBoxRight; } // 当たり判定の右端を取得
+	auto GetHitBoxTop()		const { return HitBoxTop; }     // 当たり判定の上端を取得
+	auto GetHitBoxBottom()	const { return HitBoxBottom; } // 当たり判定の下端を取得
+	auto GetIsDamage()		const { return _isdamage; } // ダメージ状態かどうかを取得
+	auto GetDamagecnt()	const { return _isdamagecnt; } // ダメージ状態のタイマーを取得
+	auto GetDirX()		const { return _dirX; } // 方向ベクトルX成分を取得
+	auto GetDirY()		const { return _dirY; } // 方向ベクトルY成分を取得
+	auto GetNum()		const { return _num; } // 数数える用
+
+
+	void SetPos(VECTOR pos)				{ _pos = pos; } // 位置を設定
+	void SetType(int type)				{ _type = type; }	// キャラタイプを設定
+	void SetX(int x)					{ _pos.x = static_cast<float>(x); }	// X軸の配置座標を設定
+	void SetY(int y)					{ _pos.y = static_cast<float>(y); }	// Y軸の配置座標を設定
+	void SetHX(int hx)					{ _rect.x = hx; }	// 当たり判定矩形のX座標を設定
+	void SetHY(int hy)					{ _rect.y = hy; }	// 当たり判定矩形のY座標を設定
+	void SetHW(int hw)					{ _rect.w = hw; }	// 当たり判定矩形の幅を設定
+	void SetHH(int hh)					{ _rect.h = hh; }	// 当たり判定矩形の高さを設定
+	void SetSpeed(int speed)			{ _speed = speed; } // 移動速度を設定
+	void SetHP(int hp)					{ _hp = hp; }	// 体力を設定
+	void SetMP(int mp)					{ _mp = mp; }	// 魔力を設定
+	void SetMaxHP(int maxhp)			{ _maxhp = maxhp; }	// 最大体力を設定
+	void SetMaxMP(int maxmp)			{ _maxmp = maxmp; }	// 最大魔力を設定
+	void SetArrow(int arrow)			{ _arrow = arrow; }	// 向きを設定
+	void SetMotId(int motId)			{ _motId = motId; }	// モーションIDを設定
+	void SetMotCnt(int motcnt)			{ _motcnt = motcnt; }	// モーションカウンタを設定
+	void SetAnimCnt(int animcnt)		{ _animcnt = animcnt; }	// アニメーションカウンタを設定
+	void SetUseGravity(int useGravity)	{ _useGravity = useGravity; }	// 重力処理をするなら1, 落ちないなら0を設定
+	void SetGravity(int gravity)		{ _gravity = gravity; }	// 重力による加速値を設定
+	void SetStand(int stand)			{ _stand = stand; }	// 床に立っているなら1, 立っていないなら0を設定
+	void SetUse(bool use)				{ _use = use; } // 使用状態を設定
+	void SetHitBoxLeft(int left)		{ HitBoxLeft = left; }     // 当たり判定の左端を設定
+	void SetHitBoxRight(int right)		{ HitBoxRight = right; } // 当たり判定の右端を設定
+	void SetHitBoxTop(int top)			{ HitBoxTop = top; }         // 当たり判定の上端を設定
+	void SetHitBoxBottom(int bottom)	{ HitBoxBottom = bottom; }// 当たり判定の下端を設定
+	void SetIsCursor(bool isCursor)		{ _isCursor = isCursor; } // カーソルが有効かどうかを設定
+	void SetIsDamage(bool isdamage) { _isdamage = isdamage; } // ダメージ状態かどうかを設定
+	void SetIsDmagecnt(int cnt) { _isdamagecnt = cnt; } // ダメージ状態のタイマーを設定3
+	void SetDirX(float dirX) { _dirX = dirX; } // 方向ベクトルX成分を設定
+	void SetDirY(float dirY) { _dirY = dirY; } // 方向ベクトルY成分を設定
+	void SetNum(int num) { _num = num; } // 数数える用
+
+	// キャラのモーション変更（CharaBase共通化）
+	void ChangeMotion(int motion);
+	int SearchFrame(int frameId);
+
+	MYRECT GetHitRectFromChara();
+	MYRECT GetHitRectFromFrame(int frameId, int hitrectIndex, int cx, int cy, int mirror_lr);
+
+	void SetBullet(float x, float y, int arrow); // 弾の初期位置と向きを設定
+	void SetDirection(float dirX, float dirY); // 方向ベクトルを設定
+
+protected:
+	int _type;		// キャラタイプ。 CHARA_TYPE_xxxx
+	VECTOR _pos;	// 配置座標
+	VECTOR _posPre;	// 1フレーム前の配置座標
+	MYRECT _rect; // 当たり判定矩形
+	int	_speed; // 移動速度
+	int _hp;		// 体力
+	int _maxhp;	// 最大体力
+	int _mp;		// 魔力
+	int _maxmp;	// 最大魔力
+	int _arrow;		// 向き。左 = -1, 右 = 1
+	int _motId;		// モーションID。 MOTION_xxxx_xxxxx
+	int _motcnt;		// モーションカウンタ。0～
+	int _animcnt;	// アニメーションカウンタ。0～
+	int _useGravity;	// 重力処理をするなら1, 落ちないなら0
+	int _gravity;	// 重力による加速値
+	int _stand;		// 床に立っているなら1, 立っていないなら0
+	int _deathcnt; // 死亡時のタイマー
+	int _isdamagecnt; // ダメージ時のタイマー
+	int _arrowCnt;                // 向き変更するのにかかる時間のカウント
+	int _num;         //数数える用
+
+
+	int HitBoxLeft;   // 当たり判定の左端
+	int	HitBoxRight;  // 当たり判定の右端	
+	int	HitBoxTop;    // 当たり判定の上端
+	int HitBoxBottom; // 当たり判定の下端
+
+	float _dirX; // 方向ベクトルX成分
+	float _dirY; // 方向ベクトルY成分
+	bool _useDirection; // 方向ベクトルを使用するかどうか
+	bool _use; // 使用中フラグ 初期値は使用中
+	bool _isCursor; // カーソルが有効かどうか
+	bool _isMagnet; // 磁石攻撃を受けているかどうか
+	bool _isdeath; // 死亡フラグ
+	bool _jumpSEPlayed;
+	bool _isdamage; // ダメージ受けてるか
+
+	int _debugViewCollision; // コリジョン表示の有無
+
+	SoundItemSE* _seJump;    // ジャンプSE
+	SoundItemSE* _seAttack;  // 攻撃SE
+	SoundItemSE* _seDamage;  // ダメージSE
+	SoundItemSE* _seLanding; // 着地SE
+	SoundItemSE* _seDash;    // ダッシュSE
+	SoundItemSE* _seWork;    // 歩きSE
+
+};
+
+namespace
+{
+	static constexpr auto CHARA_TYPE_NONE = 0;	// キャラなし
+	static constexpr auto CHARA_TYPE_PLAYER = 1;	// プレイヤーキャラ
+	static constexpr auto CHARA_TYPE_ENEMY1 = 2;	// エネミーキャラ
+	static constexpr auto CHARA_TYPE_EFFECT_DASH = 3;	// ダッシュエフェクト
+	static constexpr auto CHARA_MAX = 100;	// キャラ数
+}

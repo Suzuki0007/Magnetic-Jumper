@@ -1,0 +1,801 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="ソース ファイル">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="ヘッダー ファイル">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="リソース ファイル">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="TiledJson">
+      <UniqueIdentifier>{39f9e47a-4218-42c0-84aa-71a2c200af15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TiledJson\ヘッダーファイル">
+      <UniqueIdentifier>{bcd18dfb-ab63-4de7-8759-2ec47fe11e66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TiledJson\ソースファイル">
+      <UniqueIdentifier>{b78a5337-25d9-4bd2-b841-f3246cc972cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene">
+      <UniqueIdentifier>{0d3895ea-5c9d-4d0c-a488-e6975fb9adff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\タイトル">
+      <UniqueIdentifier>{5a71ac4e-917e-457c-b8e6-7d69f8c7993e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\ロゴ">
+      <UniqueIdentifier>{1a216421-cbb8-45ea-b08d-163de1cc66ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\ゲームクリア">
+      <UniqueIdentifier>{0b3445bc-ee66-4de2-bcea-1f6c4ba084a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メニュー">
+      <UniqueIdentifier>{03f1d1b7-80af-4c54-8465-1ddef0df503b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\中間シナリオ">
+      <UniqueIdentifier>{75484011-c933-42a7-a8ef-47ac6f114b42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\オープニングシナリオ">
+      <UniqueIdentifier>{e3056a86-735f-4cac-95fc-b2389c7b379b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\ステージクリア">
+      <UniqueIdentifier>{050fc8e1-534b-490a-af8b-08f60c20760a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene">
+      <UniqueIdentifier>{9a0929ae-2524-4031-8f9f-b42ba8643646}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\タイトル">
+      <UniqueIdentifier>{249f840d-7b39-4b58-be6a-7a9003e4b16d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\ロゴ">
+      <UniqueIdentifier>{9136413b-7287-43ab-8ac7-30b6796e16b5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\ゲームクリア">
+      <UniqueIdentifier>{f06044a0-84eb-4ecc-aa75-8c26b1557a21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン">
+      <UniqueIdentifier>{5cd266cf-021a-4347-b676-7335aacb2b73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\数学">
+      <UniqueIdentifier>{f9a46f49-a467-440b-9468-4e8c6a68d5c8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メニュー">
+      <UniqueIdentifier>{18ac7b77-60e1-4dfb-92dd-b7b475742427}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\中間シナリオ">
+      <UniqueIdentifier>{675a9df5-8af0-47a4-ba9d-347a4b3e06c0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\オープニングシナリオ">
+      <UniqueIdentifier>{87394821-a1f4-4088-b3a8-5d5fec97e6e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\ステージクリア">
+      <UniqueIdentifier>{a04aa49c-0f8d-4d39-9172-c824eec87ec6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\プレイヤー">
+      <UniqueIdentifier>{26b6562b-fe67-4a6b-b694-d4b52898f4e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\敵">
+      <UniqueIdentifier>{725873a5-f45a-4236-8495-68b4767f1f07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\ゲームパッド">
+      <UniqueIdentifier>{250beb91-29d1-4f17-a4fb-96318e0dd474}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\マップデータ">
+      <UniqueIdentifier>{e1c241ff-243f-4874-9351-bf06a9de2db8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\カメラ">
+      <UniqueIdentifier>{99d06634-8ec2-4c51-8a0e-608f6a11ea84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エンディングシナリオ">
+      <UniqueIdentifier>{51e3beaa-e2c4-467d-8ad9-e697ba3d5f7b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エンディングシナリオ">
+      <UniqueIdentifier>{e79a90b0-1de4-4ccd-86dc-c14fa2f9b610}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\音">
+      <UniqueIdentifier>{069e8050-1bd5-408f-b473-a6d35f22c155}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\音\SE">
+      <UniqueIdentifier>{f20b99cd-c431-4364-b798-84859d7f59d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\音\BGM">
+      <UniqueIdentifier>{fa15f21f-8797-45a6-bee4-aa0b6342f59f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\音\VOICE">
+      <UniqueIdentifier>{83f7dfb8-3d5e-438c-8b8f-0ddaefd8ea9f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\音">
+      <UniqueIdentifier>{630eb1e1-e892-48b3-afa2-59e073740c68}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\音\SE">
+      <UniqueIdentifier>{6cf479a5-d97d-4675-b34d-7f4b9f27dc4f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\音\BGM">
+      <UniqueIdentifier>{f5391ab1-a61f-49eb-92c8-46b13fa597bc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\音\VOICE">
+      <UniqueIdentifier>{1e2ba1c1-6101-438e-8a76-b4a55874a9be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\UI">
+      <UniqueIdentifier>{9285ff55-fe94-44df-a9fb-fe969cf91e1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\音\ストリーム再生">
+      <UniqueIdentifier>{59cf36b7-92d5-4a28-be86-4d4d5bc68d9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\音\スタティック再生">
+      <UniqueIdentifier>{e9d3b653-7dfe-41de-8c46-ab8e05d582cf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\UI">
+      <UniqueIdentifier>{89c301c1-e2f3-43e6-b494-aa60c04d45a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\音\ストリーム再生">
+      <UniqueIdentifier>{cd2fb8b9-0b13-4c07-b156-0ad1083fd15d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\音\スタティック再生">
+      <UniqueIdentifier>{c48b7e17-078e-4a73-9ecb-da95dbda038c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\音\OneShot">
+      <UniqueIdentifier>{168bb810-c91a-4942-b68f-e32e8e660aa5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\fps">
+      <UniqueIdentifier>{85995ea9-2235-44ca-8a18-e7b677ed3e16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\fps">
+      <UniqueIdentifier>{213235b7-0908-4423-a1a2-976c5dbae0ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\キャラクターベース">
+      <UniqueIdentifier>{6e52fd54-fc85-41e1-a929-9ec1aeb66785}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\UI\HP">
+      <UniqueIdentifier>{33054571-5fa5-4e08-932a-a67c817d136e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\UI\HP">
+      <UniqueIdentifier>{abd6357a-67c6-4215-a187-b9c66ddae01f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\UI\ゴール">
+      <UniqueIdentifier>{d338dfea-c7ba-44a9-99ab-86353c96dbb8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\UI\ゴール">
+      <UniqueIdentifier>{fc1909c7-f22c-4044-be09-1e5ca882b600}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト">
+      <UniqueIdentifier>{6fe7bd38-29b5-4069-99b5-1a215b1b11c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\非同期読み込み">
+      <UniqueIdentifier>{c4beaf3e-008f-4003-9e73-7c694e047791}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト">
+      <UniqueIdentifier>{ee7bddc8-b8cc-42c8-a24b-d9e74e0d0be3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\非同期読み込み">
+      <UniqueIdentifier>{d4a327ba-8c81-4e58-80a1-8c306e098bdf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\チームロゴ">
+      <UniqueIdentifier>{815a1d69-3ee6-4743-82d0-802166af045a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\チームロゴ">
+      <UniqueIdentifier>{1b70fe3c-39e0-49e0-bbb6-c37ed9efac03}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\ジャンプエフェクト">
+      <UniqueIdentifier>{09eb4929-e2b2-4144-be98-9df53119ba00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\ジャンプエフェクト">
+      <UniqueIdentifier>{df34275f-758d-4f2a-8188-02b070ffbe71}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\モーションデータ">
+      <UniqueIdentifier>{961b548a-eda0-4017-9b86-b243ec7603e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\フレームデータ">
+      <UniqueIdentifier>{5ccc8327-a63f-4820-a7dd-a378d3c162d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\歩きエフェクト">
+      <UniqueIdentifier>{fc03e15e-307f-4371-8d52-32e49c775358}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\歩きエフェクト">
+      <UniqueIdentifier>{7e21e9dc-9bba-4779-92d7-197ad6fdb26c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\発射台">
+      <UniqueIdentifier>{4cd743a5-e04e-42db-93bd-2491f4d28867}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\音\OneShot">
+      <UniqueIdentifier>{b914668a-e3e0-45c5-a64d-2589db2aaa21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\発射台">
+      <UniqueIdentifier>{536777f3-fc26-4205-b9df-9a59ebe0b4f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\ダメージエフェクト">
+      <UniqueIdentifier>{b5d6efca-2925-4640-ad29-e4ffca2fc174}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\ダッシュエフェクト">
+      <UniqueIdentifier>{c9b50c72-1576-473a-b8b5-e34aa11cf7dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\着地エフェクト">
+      <UniqueIdentifier>{42f87465-e250-4ce6-9a37-2acf9ee2db47}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\キックエフェクト">
+      <UniqueIdentifier>{00a71f0d-f246-4947-b0be-b6e5c1dcb496}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\エネミー死亡エフェクト">
+      <UniqueIdentifier>{738a0bfa-b62d-49f6-a7b2-f8bae7cab2d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\エネミー斬撃エフェクト">
+      <UniqueIdentifier>{1aaea1bb-5f36-40d2-9f8f-19e289f1e4f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\敵\敵1">
+      <UniqueIdentifier>{a530f7b4-cb3d-4454-9dc7-68f09e9ab90a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\敵\敵2">
+      <UniqueIdentifier>{ea0ee4c4-34ff-4103-983a-adee38c1e285}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\敵\弾">
+      <UniqueIdentifier>{044e3dfe-e2a5-4ae5-a805-29681d163fe8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\ダメージエフェクト">
+      <UniqueIdentifier>{1a06af5e-342c-4195-95c0-b71495e32848}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\ダッシュエフェクト">
+      <UniqueIdentifier>{a0306b38-9762-4953-a67f-3f6086edd79e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\着地エフェクト">
+      <UniqueIdentifier>{33365c08-086f-4cd9-a73c-d287deb59d32}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\キックエフェクト">
+      <UniqueIdentifier>{79a7a475-03fe-4dbc-bb2b-ee370909944b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\エネミー死亡エフェクト">
+      <UniqueIdentifier>{855ad284-dbe1-4977-9c71-71fbbab52bd1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\エネミー斬撃エフェクト">
+      <UniqueIdentifier>{f2461882-4580-4152-9d71-a54fdeafb6aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\敵\ボス">
+      <UniqueIdentifier>{cccc2037-0785-4ffd-aff0-d03de1ba899f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\敵\ボス\ボス近接攻撃">
+      <UniqueIdentifier>{57138738-f31f-4281-9b55-f66c53c6b7ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\敵\ボス\ボス遠距離移動あり">
+      <UniqueIdentifier>{e6054714-cf0d-413c-8318-eaf1270c2598}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\敵\ボス\ボス遠距離移動無し">
+      <UniqueIdentifier>{6facb615-86cb-4e23-842a-294b0b48557f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\敵\ボス\ボス弾">
+      <UniqueIdentifier>{b21fc9ad-9830-4ef6-bb0b-d470905a11fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\メイン\敵\敵1移動無し">
+      <UniqueIdentifier>{53927077-2a77-4d92-96b3-4961b748e37d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\ボス斬撃エフェクト">
+      <UniqueIdentifier>{55b6b4ec-677b-4e78-ab9c-04402d6cd443}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\UI\アイテム">
+      <UniqueIdentifier>{95e6a841-c38f-468c-8bd6-b1de23718b58}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\UI\チェックポイント">
+      <UniqueIdentifier>{4b570dcd-3815-45fa-bff1-08d0d58996c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\UI\スコアアイテム">
+      <UniqueIdentifier>{a4392fe9-12c2-4baa-90a1-8c773d8186ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\UI\スコアアイテム">
+      <UniqueIdentifier>{9783107b-10b2-4802-96fd-338e1b9335d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\ボス斬撃エフェクト">
+      <UniqueIdentifier>{4c0b8208-ed6d-49c4-b0ce-b5b94f0e4530}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\UI\チェックポイント">
+      <UniqueIdentifier>{473fda3b-6f79-45f9-af20-57438ed458db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\UI\ダメージ床">
+      <UniqueIdentifier>{48fd9fe2-759d-4e50-a683-eddb345cd7e2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\UI\ダメージ床">
+      <UniqueIdentifier>{760d3d0a-c7fe-4af5-a4f9-e3324b658e0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン">
+      <UniqueIdentifier>{0b6ef81c-93d7-41d2-afb4-7312eeba64b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\数学">
+      <UniqueIdentifier>{68ccfa5f-d8e4-4401-81c8-03b6749b5331}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\プレイヤー">
+      <UniqueIdentifier>{e41a0dc6-1325-4290-a13d-59a13da984c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\敵">
+      <UniqueIdentifier>{080601b0-ab4d-4ebf-a55e-bdb1baec3da2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\敵\敵1">
+      <UniqueIdentifier>{d30745ed-2970-470a-9566-8c4a4a6493bc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\敵\敵2">
+      <UniqueIdentifier>{55987721-4304-441d-8649-445e2397497c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\敵\ボス">
+      <UniqueIdentifier>{9fb8d287-d5e5-4fbc-82c3-c5c64c53a7e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\敵\ボス\ボス近接攻撃">
+      <UniqueIdentifier>{d69ab185-235c-406d-ad50-6891e6b805c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\敵\ボス\ボス遠距離移動あり">
+      <UniqueIdentifier>{790dfeb6-2ba3-4ee8-8864-e853e3ef7713}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\敵\ボス\ボス遠距離移動なし">
+      <UniqueIdentifier>{984a9d0d-a10e-4d91-bc52-ba3bea1df177}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\敵\ボス\ボス弾">
+      <UniqueIdentifier>{f8f1d048-44e1-4516-bbc2-998d20714bbd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\敵\弾">
+      <UniqueIdentifier>{6ba8fc98-56bb-4826-a64e-30908971aaac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\敵\敵1移動無し">
+      <UniqueIdentifier>{bbe20375-302a-4912-93d1-8b699ce52416}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\マップデータ">
+      <UniqueIdentifier>{8d8ca430-bd96-4740-82a0-fce174d9a675}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\カメラ">
+      <UniqueIdentifier>{6b6a15c0-42d3-4357-862f-2eb623123e9f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\キャラクターベース">
+      <UniqueIdentifier>{c5520a33-a62b-4bce-a4bb-58f818f3e075}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\フレームデータ">
+      <UniqueIdentifier>{a9539ab0-1ff8-442a-a028-29641332668e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\モーションデータ">
+      <UniqueIdentifier>{5041eb6c-f68c-4212-a1d9-a8481c844e89}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\メイン\ゲームパッド">
+      <UniqueIdentifier>{c0b2dde8-6bb6-4f11-86e7-b1bb420d24b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\UI\アイテム">
+      <UniqueIdentifier>{0de26b1e-56d9-459f-9d38-ae909bef7a74}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\ライフエフェクト">
+      <UniqueIdentifier>{03929917-782a-445d-ab40-92ad6884f049}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\エフェクト\スコアアイテムエフェクト">
+      <UniqueIdentifier>{dc4e2ee5-b45a-4976-958e-bfb0dac52b6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\紹介動画">
+      <UniqueIdentifier>{cfa9a29f-3e04-48ec-a765-8eaf73684e99}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\ライフエフェクト">
+      <UniqueIdentifier>{4599fbd6-208f-431a-a253-f5417e0beee8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\エフェクト\スコアアイテムエフェクト">
+      <UniqueIdentifier>{352a7bf0-f324-4bd2-a117-e8d0e83361e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\scene\紹介動画">
+      <UniqueIdentifier>{cd4ee3c5-c36e-4028-b9eb-ce4ee9816681}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="source\winmain.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="source\TiledJson.h">
+      <Filter>TiledJson\ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="source\TiledTileset.h">
+      <Filter>TiledJson\ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="source\TiledLayer.h">
+      <Filter>TiledJson\ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="source\TiledMap.h">
+      <Filter>TiledJson\ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenebase.h">
+      <Filter>ヘッダー ファイル\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenegametitle.h">
+      <Filter>ヘッダー ファイル\scene\タイトル</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenegameclear.h">
+      <Filter>ヘッダー ファイル\scene\ゲームクリア</Filter>
+    </ClInclude>
+    <ClInclude Include="source\gamemain.h">
+      <Filter>ヘッダー ファイル\scene\メイン</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenegamemain.h">
+      <Filter>ヘッダー ファイル\scene\メイン</Filter>
+    </ClInclude>
+    <ClInclude Include="source\mydraw.h">
+      <Filter>ヘッダー ファイル\scene\メイン\数学</Filter>
+    </ClInclude>
+    <ClInclude Include="source\mymath.h">
+      <Filter>ヘッダー ファイル\scene\メイン\数学</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenegamemenu.h">
+      <Filter>ヘッダー ファイル\scene\メニュー</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenegamemiddlescenario.h">
+      <Filter>ヘッダー ファイル\scene\中間シナリオ</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenegameopeningscenario.h">
+      <Filter>ヘッダー ファイル\scene\オープニングシナリオ</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenegamestageclear.h">
+      <Filter>ヘッダー ファイル\scene\ステージクリア</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sceneinit.h">
+      <Filter>ヘッダー ファイル\scene\ロゴ</Filter>
+    </ClInclude>
+    <ClInclude Include="source\item.h">
+      <Filter>ヘッダー ファイル\scene\UI\アイテム</Filter>
+    </ClInclude>
+    <ClInclude Include="source\gamepad.h">
+      <Filter>ヘッダー ファイル\scene\メイン\ゲームパッド</Filter>
+    </ClInclude>
+    <ClInclude Include="source\mapdata.h">
+      <Filter>ヘッダー ファイル\scene\メイン\マップデータ</Filter>
+    </ClInclude>
+    <ClInclude Include="source\camera.h">
+      <Filter>ヘッダー ファイル\scene\メイン\カメラ</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenegameendingscenario.h">
+      <Filter>ヘッダー ファイル\scene\エンディングシナリオ</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenegameUI.h">
+      <Filter>ヘッダー ファイル\scene\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sounditembgm.h">
+      <Filter>ヘッダー ファイル\scene\音\BGM</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sounditemse.h">
+      <Filter>ヘッダー ファイル\scene\音\SE</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sounditemstream.h">
+      <Filter>ヘッダー ファイル\scene\音\ストリーム再生</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sounditemstatic.h">
+      <Filter>ヘッダー ファイル\scene\音\スタティック再生</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sounditembase.h">
+      <Filter>ヘッダー ファイル\scene\音</Filter>
+    </ClInclude>
+    <ClInclude Include="source\soundserver.h">
+      <Filter>ヘッダー ファイル\scene\音</Filter>
+    </ClInclude>
+    <ClInclude Include="source\scenesound.h">
+      <Filter>ヘッダー ファイル\scene\音</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sounditemvoice.h">
+      <Filter>ヘッダー ファイル\scene\音\VOICE</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sounditemoneshot.h">
+      <Filter>ヘッダー ファイル\scene\音\OneShot</Filter>
+    </ClInclude>
+    <ClInclude Include="source\fps.h">
+      <Filter>ヘッダー ファイル\fps</Filter>
+    </ClInclude>
+    <ClInclude Include="source\charabase.h">
+      <Filter>ヘッダー ファイル\scene\メイン\キャラクターベース</Filter>
+    </ClInclude>
+    <ClInclude Include="source\motiondata.h">
+      <Filter>ヘッダー ファイル\scene\メイン\モーションデータ</Filter>
+    </ClInclude>
+    <ClInclude Include="source\framedata.h">
+      <Filter>ヘッダー ファイル\scene\メイン\フレームデータ</Filter>
+    </ClInclude>
+    <ClInclude Include="source\life.h">
+      <Filter>ヘッダー ファイル\scene\UI\HP</Filter>
+    </ClInclude>
+    <ClInclude Include="source\TiledObject.h">
+      <Filter>TiledJson\ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="source\goal.h">
+      <Filter>ヘッダー ファイル\scene\UI\ゴール</Filter>
+    </ClInclude>
+    <ClInclude Include="source\effect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\dasheffect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\歩きエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\global.h">
+      <Filter>ヘッダー ファイル\scene\非同期読み込み</Filter>
+    </ClInclude>
+    <ClInclude Include="source\player.h">
+      <Filter>ヘッダー ファイル\scene\メイン\プレイヤー</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sceneteamlogo.h">
+      <Filter>ヘッダー ファイル\scene\チームロゴ</Filter>
+    </ClInclude>
+    <ClInclude Include="source\jumpeffect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\ジャンプエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\launchpad.h">
+      <Filter>ヘッダー ファイル\scene\発射台</Filter>
+    </ClInclude>
+    <ClInclude Include="source\damageeffect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\ダメージエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\dashingeffect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\ダッシュエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\landingeffect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\着地エフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\kickeffect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\キックエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\enemydeatheffect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\エネミー死亡エフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\enemyslasheffect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\エネミー斬撃エフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\enemy.h">
+      <Filter>ヘッダー ファイル\scene\メイン\敵\敵1</Filter>
+    </ClInclude>
+    <ClInclude Include="source\enemy2.h">
+      <Filter>ヘッダー ファイル\scene\メイン\敵\敵2</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bullet.h">
+      <Filter>ヘッダー ファイル\scene\メイン\敵\弾</Filter>
+    </ClInclude>
+    <ClInclude Include="source\enemybase.h">
+      <Filter>ヘッダー ファイル\scene\メイン\敵</Filter>
+    </ClInclude>
+    <ClInclude Include="source\boss1.h">
+      <Filter>ヘッダー ファイル\scene\メイン\敵\ボス\ボス近接攻撃</Filter>
+    </ClInclude>
+    <ClInclude Include="source\dfloor.h">
+      <Filter>ヘッダー ファイル\scene\UI\ダメージ床</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bossbase.h">
+      <Filter>ヘッダー ファイル\scene\メイン\敵\ボス</Filter>
+    </ClInclude>
+    <ClInclude Include="source\boss2.h">
+      <Filter>ヘッダー ファイル\scene\メイン\敵\ボス\ボス遠距離移動あり</Filter>
+    </ClInclude>
+    <ClInclude Include="source\boss3.h">
+      <Filter>ヘッダー ファイル\scene\メイン\敵\ボス\ボス遠距離移動無し</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bossbullet.h">
+      <Filter>ヘッダー ファイル\scene\メイン\敵\ボス\ボス弾</Filter>
+    </ClInclude>
+    <ClInclude Include="source\enemy1nomove.h">
+      <Filter>ヘッダー ファイル\scene\メイン\敵\敵1移動無し</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bossstrike.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\ボス斬撃エフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\checkpoint.h">
+      <Filter>ヘッダー ファイル\scene\UI\チェックポイント</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sItem.h">
+      <Filter>ヘッダー ファイル\scene\UI\スコアアイテム</Filter>
+    </ClInclude>
+    <ClInclude Include="source\lifeeffect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\ライフエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sitemeffect.h">
+      <Filter>ヘッダー ファイル\scene\エフェクト\スコアアイテムエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sceneintroduction.h">
+      <Filter>ヘッダー ファイル\scene\紹介動画</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="source\winmain.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="source\TiledJson.cpp">
+      <Filter>TiledJson\ソースファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenebase.cpp">
+      <Filter>ソース ファイル\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegametitle.cpp">
+      <Filter>ソース ファイル\scene\タイトル</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegameclear.cpp">
+      <Filter>ソース ファイル\scene\ゲームクリア</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegamemain.cpp">
+      <Filter>ソース ファイル\scene\メイン</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegamemenu.cpp">
+      <Filter>ソース ファイル\scene\メニュー</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegamemiddlescenario.cpp">
+      <Filter>ソース ファイル\scene\中間シナリオ</Filter>
+    </ClCompile>
+    <ClCompile Include="source\gamemain.cpp">
+      <Filter>ソース ファイル\scene\メイン</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegamesopeningscenario.cpp">
+      <Filter>ソース ファイル\scene\オープニングシナリオ</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegamestageclear.cpp">
+      <Filter>ソース ファイル\scene\ステージクリア</Filter>
+    </ClCompile>
+    <ClCompile Include="source\mydraw.cpp">
+      <Filter>ソース ファイル\scene\メイン\数学</Filter>
+    </ClCompile>
+    <ClCompile Include="source\mymath.cpp">
+      <Filter>ソース ファイル\scene\メイン\数学</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sceneinit.cpp">
+      <Filter>ソース ファイル\scene\ロゴ</Filter>
+    </ClCompile>
+    <ClCompile Include="source\item.cpp">
+      <Filter>ソース ファイル\scene\UI\アイテム</Filter>
+    </ClCompile>
+    <ClCompile Include="source\gamepad.cpp">
+      <Filter>ソース ファイル\scene\メイン\ゲームパッド</Filter>
+    </ClCompile>
+    <ClCompile Include="source\mapdata.cpp">
+      <Filter>ソース ファイル\scene\メイン\マップデータ</Filter>
+    </ClCompile>
+    <ClCompile Include="source\camera.cpp">
+      <Filter>ソース ファイル\scene\メイン\カメラ</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegameendingscenario.cpp">
+      <Filter>ソース ファイル\scene\エンディングシナリオ</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenesound.cpp">
+      <Filter>ソース ファイル\scene\音</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sounditembase.cpp">
+      <Filter>ソース ファイル\scene\音</Filter>
+    </ClCompile>
+    <ClCompile Include="source\soundserver.cpp">
+      <Filter>ソース ファイル\scene\音</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegameUI.cpp">
+      <Filter>ソース ファイル\scene\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sounditemse.cpp">
+      <Filter>ソース ファイル\scene\音\SE</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sounditemstatic.cpp">
+      <Filter>ソース ファイル\scene\音\スタティック再生</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sounditembgm.cpp">
+      <Filter>ソース ファイル\scene\音\BGM</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sounditemstream.cpp">
+      <Filter>ソース ファイル\scene\音\ストリーム再生</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sounditemvoice.cpp">
+      <Filter>ソース ファイル\scene\音\VOICE</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sounditemoneshot.cpp">
+      <Filter>ソース ファイル\scene\音\OneShot</Filter>
+    </ClCompile>
+    <ClCompile Include="source\fps.cpp">
+      <Filter>ソース ファイル\fps</Filter>
+    </ClCompile>
+    <ClCompile Include="source\player.cpp">
+      <Filter>ソース ファイル\scene\メイン\プレイヤー</Filter>
+    </ClCompile>
+    <ClCompile Include="source\framedata.cpp">
+      <Filter>ソース ファイル\scene\メイン\フレームデータ</Filter>
+    </ClCompile>
+    <ClCompile Include="source\motiondata.cpp">
+      <Filter>ソース ファイル\scene\メイン\モーションデータ</Filter>
+    </ClCompile>
+    <ClCompile Include="source\charabase.cpp">
+      <Filter>ソース ファイル\scene\メイン\キャラクターベース</Filter>
+    </ClCompile>
+    <ClCompile Include="source\life.cpp">
+      <Filter>ソース ファイル\scene\UI\HP</Filter>
+    </ClCompile>
+    <ClCompile Include="source\goal.cpp">
+      <Filter>ソース ファイル\scene\UI\ゴール</Filter>
+    </ClCompile>
+    <ClCompile Include="source\effect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\dasheffect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\歩きエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\global.cpp">
+      <Filter>ソース ファイル\scene\非同期読み込み</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sceneteamlogo.cpp">
+      <Filter>ソース ファイル\scene\チームロゴ</Filter>
+    </ClCompile>
+    <ClCompile Include="source\jumpeffect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\ジャンプエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\launchpad.cpp">
+      <Filter>ソース ファイル\scene\発射台</Filter>
+    </ClCompile>
+    <ClCompile Include="source\damageeffect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\ダメージエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\dashingeffect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\ダッシュエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\landingeffect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\着地エフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\kickeffect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\キックエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\enemydeatheffect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\エネミー死亡エフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\enemyslasheffect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\エネミー斬撃エフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\enemy.cpp">
+      <Filter>ソース ファイル\scene\メイン\敵\敵1</Filter>
+    </ClCompile>
+    <ClCompile Include="source\enemy2.cpp">
+      <Filter>ソース ファイル\scene\メイン\敵\敵2</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bullet.cpp">
+      <Filter>ソース ファイル\scene\メイン\敵\弾</Filter>
+    </ClCompile>
+    <ClCompile Include="source\enemybase.cpp">
+      <Filter>ソース ファイル\scene\メイン\敵</Filter>
+    </ClCompile>
+    <ClCompile Include="source\dfloor.cpp">
+      <Filter>ソース ファイル\scene\UI\ダメージ床</Filter>
+    </ClCompile>
+    <ClCompile Include="source\boss1.cpp">
+      <Filter>ソース ファイル\scene\メイン\敵\ボス\ボス近接攻撃</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bossbase.cpp">
+      <Filter>ソース ファイル\scene\メイン\敵\ボス</Filter>
+    </ClCompile>
+    <ClCompile Include="source\boss2.cpp">
+      <Filter>ソース ファイル\scene\メイン\敵\ボス\ボス遠距離移動あり</Filter>
+    </ClCompile>
+    <ClCompile Include="source\boss3.cpp">
+      <Filter>ソース ファイル\scene\メイン\敵\ボス\ボス遠距離移動なし</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bossbullet.cpp">
+      <Filter>ソース ファイル\scene\メイン\敵\ボス\ボス弾</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bossstrike.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\ボス斬撃エフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sItem.cpp">
+      <Filter>ソース ファイル\scene\UI\スコアアイテム</Filter>
+    </ClCompile>
+    <ClCompile Include="source\checkpoint.cpp">
+      <Filter>ソース ファイル\scene\UI\チェックポイント</Filter>
+    </ClCompile>
+    <ClCompile Include="source\enemy1nomove.cpp">
+      <Filter>ソース ファイル\scene\メイン\敵\敵1移動無し</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegamemaincollision.cpp">
+      <Filter>ソース ファイル\scene\メイン</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegamemaineffect.cpp">
+      <Filter>ソース ファイル\scene\メイン</Filter>
+    </ClCompile>
+    <ClCompile Include="source\lifeeffect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\ライフエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sitemeffect.cpp">
+      <Filter>ソース ファイル\scene\エフェクト\スコアアイテムエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sceneintroduction.cpp">
+      <Filter>ソース ファイル\scene\紹介動画</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegamemainchara.cpp">
+      <Filter>ソース ファイル\scene\メイン</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegamemainsearch.cpp">
+      <Filter>ソース ファイル\scene\メイン</Filter>
+    </ClCompile>
+    <ClCompile Include="source\scenegamemaineventbox.cpp">
+      <Filter>ソース ファイル\scene\メイン</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

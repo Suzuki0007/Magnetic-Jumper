@@ -1,0 +1,17 @@
+#pragma once
+#include "enemybase.h"
+
+class SceneGameMain;
+
+class Enemy1NoMove final : public EnemyBase		// これ以上継承されないようにfinalをつける
+{
+public:
+	explicit Enemy1NoMove(SceneGameMain* scenegamemain);	// コンストラクタ(暗黙の型変換を防ぐためexplicitをつける)
+	virtual ~Enemy1NoMove();								// デストラクタ
+	virtual void Input()override;							// 入力
+	virtual void Process()override;							// 処理
+	virtual void Draw(MATRIX mView)override;				// 描画
+protected:
+    SceneGameMain* _sceneGameMain; // シーンゲームメインへのポインタ
+};
+

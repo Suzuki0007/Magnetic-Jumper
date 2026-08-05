@@ -1,0 +1,99 @@
+#include "checkpoint.h"
+#include "mydraw.h"
+
+// コンストラクタ
+CheckPoint::CheckPoint() : SceneGameUI()
+{
+	_pos = VGet(0, 0, 0);	// 配置座標
+	_rect = { 0, 0, 96, 192 }; // 当たり判定矩形
+	_use = false;				// 使用中
+
+	LoadDivGraph("res/gimmick/checkpoint1.png", 60, 60, 1, 96, 192, &_cgCheckPoint[0][0]); // チェックポイントOFF
+	LoadDivGraph("res/gimmick/checkpoint2.png", 60, 60, 1, 96, 192, &_cgCheckPoint[1][0]); // チェックポイントON
+}
+
+// デストラクタ
+CheckPoint::~CheckPoint()
+{
+	for(int s = 0; s < CHECKPOINT_STATE_NUM; ++s)
+	{
+		for(int i = 0; i < CHECKPOINT_ANIM_FRAMES; ++i)
+		{
+			DeleteGraph(_cgCheckPoint[s][i]);
+		}
+	}
+}
+
+// 追加: Activate / Deactivate / IsActivated
+void CheckPoint::Activate()
+{
+	_use = true;
+}
+
+void CheckPoint::Deactivate()
+{
+	_use = false;
+}
+
+bool CheckPoint::IsActivated() const
+{
+	return _use != 0;
+}
+
+// 更新処理
+void CheckPoint::Process()
+{
+	// アニメーション進行
+	if(++_animCounter >= _animInterval)
+	{
+		_animCounter = 0;
+		_animFrame++;
+		if(_animFrame >= CHECKPOINT_ANIM_FRAMES)
+		{
+			_animFrame = 0;
+		}
+	}
+}
+
+// 描画処理
+void CheckPoint::Draw(MATRIX mView)
+{
+	if(++_animCounter >= _animInterval)
+	{
+		_animCounter = 0;
+		_animFrame++;
+		if(_animFrame >= CHECKPOINT_ANIM_FRAMES)
+		{
+			_animFrame = 0;
+		}
+	}
+
+	int x, y;
+	x = static_cast<int>(_pos.x);
+	y = static_cast<int>(_pos.y);
+
+	VECTOR world = VGet(static_cast<float>(x), static_cast<float>(y), 0.0f);
+	world.x += 32; // 画像の中心位置が基底位置になるので、(0,0)が画像の左上になるように補正
+	world.y += 32;
+
+	// 状態に応じた現在フレームを描画
+	const int stateIndex = _use ? 1 : 0;
+	const int handle = _cgCheckPoint[stateIndex][_animFrame];
+	MyDrawModiGraph(mView, world, 1.f, 0.f, CHECKPOINT_FRAME_W, CHECKPOINT_FRAME_H, handle);
+
+	// デバッグ表示: 当たり判定を表示する（_debugViewCollision が有効なとき）
+	if(_debugViewCollision != 0)
+	{
+		// 弾の当たり判定矩形を描画
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, 128);
+		{
+			MYRECT rc;
+			rc.x = static_cast<int>(_pos.x + _rect.x);
+			rc.y = static_cast<int>(_pos.y + _rect.y);
+			rc.w = _rect.w;
+			rc.h = _rect.h;
+			MyDrawBox(mView, rc.x, rc.y, rc.x + rc.w, rc.y + rc.h, GetColor(0, 255, 0), TRUE);
+		}
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	}
+}

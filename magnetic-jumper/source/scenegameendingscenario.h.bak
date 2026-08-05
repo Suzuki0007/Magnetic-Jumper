@@ -1,0 +1,32 @@
+/*********************************************************************/
+// * \file   scenegameendingscenario.h
+// * \brief  エンディングシナリオクラス
+// *
+// * \author 鈴木裕稀
+// * \date   2025/8/2
+ /*********************************************************************/
+
+#pragma once
+#include "scenebase.h"
+#include "sounditembgm.h"
+#include "sounditemoneshot.h"
+
+class SceneGameEndingScenario : public SceneBase
+{
+public:
+
+	static const int ENDING_SCENARIO_MAX = 2; // エンディングシナリオの最大数
+
+	SceneGameEndingScenario(int stageNo); // コンストラクタ
+	virtual ~SceneGameEndingScenario(); // デストラクタ
+
+	void Input() override; // 入力処理
+	void Process() override; // 更新処理
+	void Draw() override; // 描画処理
+
+protected:
+	int _cgBg[ENDING_SCENARIO_MAX]; // 背景画像のID
+	SoundItemOneShot* _voice1; // 1ボイス
+	SoundItemOneShot* _voice2; // 2ボイス
+};
+

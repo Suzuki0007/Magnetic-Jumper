@@ -1,0 +1,386 @@
+#include "enemy2.h"
+#include "DxLib.h"
+#include "mydraw.h"
+#include "gamemain.h"
+#include "framedata.h"
+#include "motiondata.h"
+#include "bullet.h"
+#include <cmath>
+
+// コンストラクタ
+Enemy2::Enemy2(SceneGameMain* scene) : EnemyBase(), _scenegamemain(scene)
+{
+	_pos = VGet(0, 0, 0);
+	_rect = { -70, -130, 180, 80 };
+	_serchCircle = { 0, 0, 300 }; // 探索円の初期化
+	_maxhp = 1;
+	_hp = _maxhp;
+	_arrow = 1;
+	_motId = PT_ENEMY2_R_IDLE;
+	_animcnt = 0;
+	_motcnt = 0;
+	_gravity = 0;
+	_use = true;
+	_debugViewCollision = 0;	// デバッグ用の当たり判定表示はオフ
+	_isAttacking = false; // 攻撃中フラグの初期化
+	_isdeath = false; // 死亡フラグの初期化
+	_deathcnt = 0; // 死亡タイマー
+
+	_waitTimerMax = 180; // 待機時間の最大値
+	_waitTimer = 0; // 待機時間カウンタ
+	_dirX = 1.0f;
+	_dirY = 0.0f;
+
+	LoadDivGraph("res/enemy2/enemy2_wait.png", 32, 32, 1, 320, 180, &_cgEnemy[PT_ENEMY2_IDLE]);
+	LoadDivGraph("res/enemy2/enemy2_attack.png", 100, 100, 1, 320, 180, &_cgEnemy[PT_ENEMY2_ATTACK]);
+
+
+	_seAttack = new SoundItemSE("res/se/EN2_Attack.mp3", "enemy_attack");
+	_seDamage = new SoundItemSE("res/se/enemybom.mp3", "enemy_damage");
+}
+
+// デストラクタ
+Enemy2::~Enemy2()
+{
+
+}
+
+// 入力
+void Enemy2::Input()
+{
+	// 開発用
+	if (gPad._trg & PAD_INPUT_4)
+	{	// [a]キーでコリジョン表示切替
+		_debugViewCollision = 1 - _debugViewCollision;	// 0と1を入れ替える
+	}
+}
+
+// 計算
+void Enemy2::Process()
+{
+	if(_waitTimer > 0)
+	{
+		_waitTimer--;
+	}
+
+	if (!_isdeath && _hp <= 0)
+	{
+		_isdeath = true;
+		_deathcnt = 180; // 3秒復活(60fps)
+		_use = false;
+
+		ChangeMotion(PT_ENEMY2_R_IDLE); // 待機モーションにする
+		_motcnt = 0;                 // モーションフレームカウンタリセット
+		_animcnt = 0;                // アニメカウントリセット
+		_isAttacking = false;        // 攻撃フラグクリア
+		_isMoving = false;           // 復活まで移動しないように
+
+		_seDamage->Play(); // ダメージ音再生
+		// エフェクトを発生させる（右向き／左向きに合わせて motId を選ぶ）
+		int effectMot = (_arrow >= 0) ? PT_EFFECT_R_BOMB : PT_EFFECT_L_BOMB;
+		_scenegamemain->AddEnemyDeathEffect(VGet(_pos.x, _pos.y, 0.0f), _arrow, effectMot);
+	}
+
+	// 死亡状態でタイマーが残っている場合
+	if (_isdeath && _deathcnt > 0)
+	{
+		_deathcnt--;
+	}
+
+	// デスタイマーが0になったら復活
+	if (_isdeath && _deathcnt == 0)
+	{
+		_isdeath = false;
+		_hp = _maxhp; // HPをリセット
+		_use = true;
+
+		// 復活後の状態を初期化してすぐ正しく行動できるようにする
+		_isAttacking = false;
+		_isMoving = true;
+		_motcnt = 0;
+		_animcnt = 0;
+		// 向きに応じて走りモーションに戻す
+		if(_arrow > 0) ChangeMotion(PT_ENEMY2_R_IDLE);
+		else ChangeMotion(PT_ENEMY2_L_IDLE);
+
+	}
+
+	if(_isdeath)
+	{
+		return;
+	}
+	
+	int motChg = -1; // -1ならモーション変更なし
+	switch (_motId)
+	{
+		case PT_ENEMY2_R_IDLE:
+		case PT_ENEMY2_L_IDLE:
+		motChg = -1;
+		break;
+
+		case PT_ENEMY2_R_ATTACK:
+		case PT_ENEMY2_L_ATTACK:
+		motChg = -1;
+		break;
+	}
+
+	if ((_motId == PT_ENEMY2_L_ATTACK || _motId == PT_ENEMY2_R_ATTACK))
+	{
+		if (!_isAttacking)
+		{
+			_isAttacking = true;
+		}
+	}
+	else
+	{
+		// 攻撃モーションから抜けたらフラグを落とす。
+		if (_isAttacking)
+		{
+			_isAttacking = false;
+			_dirX = 1.0f;
+			_dirY = 0.0f;
+			// 攻撃終了後は走るモーションへ（motiondata側で遷移していれば二重にならない）
+			if (_motId != PT_ENEMY2_L_IDLE && _motId != PT_ENEMY2_R_IDLE)
+			{
+				if (_arrow > 0)
+				{
+					ChangeMotion(PT_ENEMY2_R_IDLE);
+				}
+				else
+				{
+					ChangeMotion(PT_ENEMY2_L_IDLE);
+				}
+			}
+		}
+	}
+
+	// モーションは変更されないか？
+	if (motChg == -1 || motChg == _motId)
+	{
+		// モーション分移動
+		// mx,myに移動値を得る
+		int mx, my;
+		mx = tblMotion[_motId].item[_motcnt].mx;
+		my = tblMotion[_motId].item[_motcnt].my;
+		// 移動してみる
+		_pos.x += static_cast<float>(mx);
+		_pos.y += static_cast<float>(my);
+
+		_animcnt++;
+		// モーションの今のフレームは終了したか？
+		if (tblMotion[_motId].item[_motcnt].frameCnt <= _animcnt)
+		{
+			// 次のフレームへ
+			_motcnt++;
+			_animcnt = 0;
+			// 次のフレームはコマンドか？
+			// コマンドが複数連続で処理できるように、ループをさせておく
+			int loop = 1;
+			while (loop == 1)
+			{
+				// コマンド分岐
+				switch (tblMotion[_motId].item[_motcnt].frameId)
+				{
+				case CHARA_MOTION_CMD_LOOP:
+				{	// モーションをループする(frameCntにモーションindex指定)
+					int motionIndex = tblMotion[_motId].item[_motcnt].frameCnt;
+					_motcnt = motionIndex;
+					break;
+				}
+
+				case CHARA_MOTION_CMD_MOTION:
+				{	// モーションを変更する(frameCntにモーションID指定)
+					int motionId = tblMotion[_motId].item[_motcnt].frameCnt;
+					ChangeMotion(motionId);
+					loop = 0;
+					break;
+				}
+				case CHARA_MOTION_CMD_SE:
+				{	// SEを鳴らす(frameCntにSEのID指定)
+					int seId = tblMotion[_motId].item[_motcnt].frameCnt;
+					switch (seId)
+					{
+					case ENEMY_SE_ATTACK: // エネミー攻撃SE
+						_seAttack->Play();
+						break;
+					}
+					_motcnt++;
+					break;
+				}
+				case CHARA_MOTION_CMD_BULLET:
+				{	
+					// 弾を撃つ(frameCntに弾のモーションID指定)
+					int chrId = tblMotion[_motId].item[_motcnt].frameCnt;
+					int sub_x = tblMotion[_motId].item[_motcnt].mx;
+					int sub_y = tblMotion[_motId].item[_motcnt].my;
+					// シーンポインタが有効な場合のみ弾を作成して追加する（null チェック追加）
+					if((_dirX != 0.0f || _dirY != 0.0f))
+					{
+						Bullet* bullet = new Bullet();
+						int muzzleOffX = (_arrow > 0) ? 60 : -60;
+						int muzzleOffY = -110;
+
+						VECTOR spawn = VGet(
+							_pos.x + sub_x + static_cast<float>(muzzleOffX),
+							_pos.y + sub_y + static_cast<float>(muzzleOffY),
+							0.0f);
+
+						bullet->SetPos(spawn);
+						bullet->SetDirection(_dirX, _dirY);
+						bullet->SetUseDirection(true);   // 方向ベクトルを有効化
+						bullet->SetUse(true);
+
+						_scenegamemain->AddEnemyBullet(bullet);// エネミーの弾追加
+					}
+					// _scenegamemain が null の場合は弾を作らずスキップ（クラッシュ回避）
+					_motcnt++;
+					break;
+				}
+				case CHARA_MOTION_CMD_SETCT:
+				{	// 待機(frameCntに待機時間指定)
+					_waitTimer = _waitTimerMax;
+					_motcnt++;
+					break;
+				}
+				default:
+				{	// コマンドじゃなかったのでループ終了
+					loop = 0;
+				}
+				}
+			}
+		}
+	}
+
+	// モーションは変更されるか？
+	if (motChg != -1 && motChg != _motId)
+	{
+		// 今と別のモーションに変更
+		ChangeMotion(motChg);
+	}
+
+
+}
+
+// 描画
+void Enemy2::Draw(MATRIX mView)
+{
+	// 追加: 使用されていなければ描画しない（Enemy1 と同じ）
+	if(!_use && !_isdeath) return;
+	int x, y;
+	int frameId = SearchFrame(tblMotion[_motId].item[_motcnt].frameId);
+	int cgId = tblFrame[frameId].cgId;
+	VECTOR center = VGet(0.0f, 0.0f, 0.0f); // 追加
+
+	// 表示制御:
+//  死亡時は最初に "完全非表示" フェーズ → 次に "点滅" フェーズ → 最後に復活
+	const int kBlinkThreshold = 60; // 残りフレームがこれ以下になったら点滅開始
+	const int kBlinkInterval = 6;  // 点滅の速さ（フレーム）
+	bool visible = true;
+
+	if(_isdeath)
+	{
+		if(_deathcnt > kBlinkThreshold)
+		{
+			// 完全非表示フェーズ
+			visible = false;
+		}
+		else if(_deathcnt > 0)
+		{
+			// 点滅フェーズ（カウントを使ってトグル）
+			visible = ((_deathcnt / kBlinkInterval) % 2) == 0;
+		}
+		else
+		{
+			// _deathcnt == 0 なら復活済み（通常表示）
+			visible = true;
+		}
+	}
+	// 非表示ならここで何も描かない（ロックオンや当たり判定枠も表示しない）
+	if(!visible) return;
+
+	if (tblMotion[_motId].mirror_lr == 0)
+	{
+		x = static_cast<int>(_pos.x - tblFrame[frameId].cx);
+		y = static_cast<int>(_pos.y - tblFrame[frameId].cy);
+		VECTOR world = VGet(static_cast<float>(x), static_cast<float>(y), 0.0f);
+		world.x += tblFrame[frameId].w / 2;
+		world.y += tblFrame[frameId].h / 2;
+		float dirX = _dirX;
+		float dirY = _dirY;
+		float angle = 0.0f;
+		if(std::fabs(dirX) < 1e-6f || std::fabs(dirY) < 1e-6f)
+		{
+			angle = std::atan2(dirY, dirX); // 上向きで +pi/2 などの扱いはアートに合わせて調整
+		}
+		MyDrawModiGraph(mView, world, 1.f, angle, tblFrame[frameId].w, tblFrame[frameId].h, _cgEnemy[cgId]);
+		center = world; // 追加
+	}
+	else
+	{
+		x = static_cast<int>(_pos.x) - (tblFrame[frameId].w - tblFrame[frameId].cx);
+		y = static_cast<int>(_pos.y) - tblFrame[frameId].cy;
+		VECTOR world = VGet(static_cast<float>(x), static_cast<float>(y), 0.0f);
+		world.x += tblFrame[frameId].w / 2;
+		world.y += tblFrame[frameId].h / 2;
+		float dirX = _dirX;
+		float dirY = _dirY;
+		float angle = 0.0f;
+		if(std::fabs(dirX) < 1e-6f || std::fabs(dirY) < 1e-6f)
+		{
+			angle = std::atan2(dirY, dirX); // 上向きで +pi/2 などの扱いはアートに合わせて調整
+		}
+		MyDrawTurnModiGraph(mView, world, 1.f, angle, tblFrame[frameId].w, tblFrame[frameId].h, _cgEnemy[cgId]);
+		center = world; // 追加
+	}
+	// ロックオンカーソルを重ねる（ロック中のみ）
+	if (GetisCursor())
+	{
+		MyDrawCenterGraph(mView, center, _cgLockOn);
+	}
+	
+	// --- ここまで追加 ---
+	if (_debugViewCollision != 0)
+	{
+		// エネミーの当たり判定描画
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, 128);
+		{
+			// エネミーの当たり判定矩形（例: GetHitRectFromEnemy()があれば使う。なければ直接計算）
+			MYRECT rc;
+			rc.x = static_cast<int>(_pos.x + _rect.x);
+			rc.y = static_cast<int>(_pos.y + _rect.y);
+			rc.w = _rect.w;
+			rc.h = _rect.h;
+			MyDrawBox(mView, rc.x, rc.y, rc.x + rc.w, rc.y + rc.h, GetColor(0, 255, 0), TRUE);
+		}
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+		// モーション側の当たり判定描画
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, 128);
+		{
+			int tblColor[] =
+			{
+				0,
+				static_cast<int>(GetColor(255,0,0)),
+				static_cast<int>(GetColor(0,0,255)),
+				static_cast<int>(GetColor(255,0,255)),
+			};
+			int frameId = SearchFrame(tblMotion[_motId].item[_motcnt].frameId);
+			for (int ii = 0; ii < CHARA_HITRECT_NUM; ii++)
+			{
+				int type = tblFrame[frameId].hit[ii].type;
+				if (type != PLAYER_HITRECT_TYPE_NONE)
+				{
+					MYRECT rc = GetHitRectFromFrame(
+						frameId,
+						ii,
+						static_cast<int>(_pos.x),
+						static_cast<int>(_pos.y),
+						tblMotion[_motId].mirror_lr
+					);
+					MyDrawBox(mView, rc.x, rc.y, rc.x + rc.w, rc.y + rc.h, tblColor[type], TRUE);
+				}
+			}
+		}
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	}
+}

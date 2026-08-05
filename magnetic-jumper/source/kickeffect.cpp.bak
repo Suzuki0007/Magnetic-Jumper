@@ -1,0 +1,153 @@
+#include "kickeffect.h"
+#include "framedata.h"
+#include "motiondata.h"
+#include "mydraw.h"
+#include <cmath>
+
+
+// コンストラクタ
+KickEffect::KickEffect()
+{
+	_pos = VGet(0, 0, 0); // 配置座標
+	_use = true; // 使用中なら1, 使用していないなら0
+	_motcnt = 0; // モーションカウンタ。0から
+	_animcnt = 0; // アニメーションカウンタ。0から
+	_motId = PT_EFFECT_R_KICK;
+	_speed = 0; // 移動速度
+	_useDirection = true; // 方向ベクトルを使用しない
+
+	LoadDivGraph("res/Effect/EF_kick.png", 10, 10, 1, 579, 387, &_cgEffect[PT_EFFECT_KICK]);// キックエフェクト画像の読み込み
+}
+
+// デストラクタ
+KickEffect::~KickEffect()
+{
+	//何もしない
+}
+
+// 計算
+void KickEffect::Process()
+{
+	int motChg = -1;
+	switch(_motId)
+	{
+		case PT_EFFECT_R_KICK:
+		case PT_EFFECT_L_KICK:
+		{
+			if (_use == true)
+			{
+				// 弾が使用中の場合の処理
+				if (_useDirection)
+				{
+					// 方向ベクトルが設定されている場合はそちらを使用
+					_pos.x += _speed * _dirX;
+					_pos.y += _speed * _dirY;
+				}
+				else
+				{
+					// 従来の左右移動
+					if (_arrow < 0)
+					{
+						// 左向きの弾
+						_pos.x -= _speed;		// 弾のX座標を移動
+						_motId = PT_EFFECT_L_KICK;
+					}
+					else
+					{
+						// 右向きの弾
+						_pos.x += _speed;		// 弾のX座標を移動
+						_motId = PT_EFFECT_R_KICK;
+					}
+				}
+			}
+			break;
+		}
+	}
+
+	// モーションは変更されないか？
+	if(motChg == -1 || motChg == _motId)
+	{
+		_animcnt++;
+		//SetAnimCnt(GetAnimCnt() + 1);
+		if(_animcnt >= tblMotion[_motId].item[_motcnt].frameCnt)
+		{
+			// 次のフレームへ
+			_motcnt++;
+			//SetMotCnt(GetMotCnt() + 1);
+			_animcnt = 0;
+			//SetAnimCnt(0);
+			int loop = 1;
+			while(loop == 1)
+			{
+				switch(tblMotion[_motId].item[_motcnt].frameId)
+				{
+					case CHARA_MOTION_CMD_DELETE:
+					{
+						_use = false; // 使用中なら1, 使用していないなら0
+						loop = 0;
+						break;
+					}
+					default:
+					{
+						loop = 0;
+					}
+				}
+			}
+		}
+	}
+
+	if(motChg != -1 && motChg != _motId)
+	{
+		ChangeMotion(motChg);
+	}
+}
+
+// 描画
+void KickEffect::Draw(MATRIX mView)
+{
+	int frameId = SearchFrame(tblMotion[_motId].item[_motcnt].frameId);
+	if(frameId == -1)
+	{
+		// デバッグ：フレームが見つからない
+		return;
+	}
+
+	int cgId = tblFrame[frameId].cgId;
+	int x, y;
+	if(tblMotion[_motId].mirror_lr == 0)
+	{
+		// しない
+		x = static_cast<int>(_pos.x - tblFrame[frameId].cx);
+		y = static_cast<int>(_pos.y - tblFrame[frameId].cy);
+		VECTOR world = VGet(static_cast<float>(x), static_cast<float>(y), 0.0f);
+		world.x += tblFrame[frameId].w / 2;
+		world.y += tblFrame[frameId].h / 2;
+		// 方向ベクトルから角度（radian）を計算
+		float dirX = _dirX;
+		float dirY = _dirY;
+		float angle = 0.0f;
+		if(std::fabs(dirX) > 1e-6f || std::fabs(dirY) > 1e-6f)
+		{
+			angle = std::atan2(dirY, dirX); // 上向きで +pi/2 などの扱いはアートに合わせて調整
+		}
+		MyDrawModiGraph(mView, world, 1.f, angle, tblFrame[frameId].w, tblFrame[frameId].h, _cgEffect[cgId]);
+	}
+	else
+	{
+		// する
+		x = static_cast<int>(_pos.x - (tblFrame[frameId].w - tblFrame[frameId].cx));
+		y = static_cast<int>(_pos.y - tblFrame[frameId].cy);
+		VECTOR world = VGet(static_cast<float>(x), static_cast<float>(y), 0.0f);
+		world.x += tblFrame[frameId].w / 2;
+		world.y += tblFrame[frameId].h / 2;
+		// 方向ベクトルから角度（radian）を計算
+		float dirX = _dirX;
+		float dirY = _dirY;
+		float angle = 0.0f;
+		if(std::fabs(dirX) > 1e-6f || std::fabs(dirY) > 1e-6f)
+		{
+			angle = std::atan2(dirY, dirX); // 上向きで +pi/2 などの扱いはアートに合わせて調整
+		}
+		MyDrawTurnModiGraph(mView, world, 1.f, angle, tblFrame[frameId].w, tblFrame[frameId].h, _cgEffect[cgId]);
+	}
+}

@@ -1,0 +1,24 @@
+#pragma once
+#include "scenegameUI.h"
+#include "Player.h"
+#include <DxLib.h>
+
+class Player; // プレイヤークラスへの前方宣言
+
+namespace
+{
+	static constexpr auto LIFE_MAX = 6; // 最大HP
+}
+
+class Life :  public SceneGameUI
+{
+public:
+		Life();//コンストラクタ
+		virtual ~Life();//デストラクタ
+		void Draw(Player* player) override;//描画
+
+protected:
+	int _cglife[6];//ライフ
+	Player* _player;//プレイヤー
+};
+

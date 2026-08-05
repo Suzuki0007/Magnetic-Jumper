@@ -1,0 +1,99 @@
+#pragma once
+#include "scenebase.h"
+#include "life.h"
+#include "sItem.h"
+#include "item.h"
+#include "goal.h"
+#include "dfloor.h"
+#include "checkpoint.h"
+#include "bossstrike.h"
+#include "enemyslasheffect.h"
+#include "enemydeatheffect.h"
+#include "kickeffect.h"
+#include "jumpeffect.h"
+#include "dashingeffect.h"
+#include "damageeffect.h"
+#include "landingeffect.h"
+#include "dasheffect.h"
+#include "scenegameendingscenario.h"
+#include "scenegameopeningscenario.h"
+#include "scenegameover.h"
+#include "scenegameclear.h"
+#include "scenegamestageclear.h"
+#include "player.h"
+#include "enemy1nomove.h"
+#include "bossbullet.h"
+#include "boss3.h"
+#include "boss2.h"
+#include "boss1.h"
+#include "bullet.h"
+#include "enemy.h"
+#include "enemy2.h"
+#include "scenegamemain.h"
+#include "scenegamemiddlescenario.h"
+#include "launchpad.h"
+#include "sounditembgm.h"
+#include "sounditemse.h"
+#include "sounditemvoice.h"
+
+class Global : public SceneBase
+{
+public:
+	Global();// コンストラクタ
+	virtual ~Global();// デストラクタ
+	virtual void Process(); // 更新処理
+	virtual void Draw(); // 描画処理
+
+	void Load(); // グローバル変数の読み込み
+	int IsLoadFinish(); // 読み込みが完了したかを確認する
+
+	int GetLoading_Gauge(int index) { return loading_gauge[index]; }
+
+
+protected:
+	int _cgBg; // 背景画像のハンドル
+
+	// ローディングゲージ用
+	float loading_add[4];	//ゲージの増加量
+	int count[4];			//カウント
+	int order[4];			//順番
+	int loading_gauge[4];	//ゲージの値
+
+	int _isLoading; // 読み込み中フラグ(1=読み込み中, 0=読み込み完了)
+
+	Life* _life; // ライフオブジェクトへのポインタ
+	Sitem* _sitem; // スペシャルアイテムオブジェクトへのポインタ
+	Item* _item; // アイテムオブジェクトへのポインタ
+	Goal* _goal; // ゴールオブジェクトへのポインタ
+	Dfloor* _dfloor; // ダメージ床オブジェクトへのポインタ
+	CheckPoint* _checkpoint; // チェックポイントオブジェクトへのポインタ
+	BossStrike* _bossstrike; // ボスストライクエフェクトオブジェクトへのポインタ
+	EnemySlashEffect* _enemyslasheffect; // エネミースラッシュエフェクトオブジェクトへのポインタ
+	EnemyDeathEffect* _enemydeatheffect; // エネミーデスエフェクトオブジェクトへのポインタ
+	KickEffect* _kickeffect; // キックエフェクトオブジェクトへのポインタ
+	JumpEffect* _jumpeffect; // ジャンプエフェクトオブジェクトへのポインタ
+	DashingEffect* _dashingeffect; // ダッシュエフェクトオブジェクトへのポインタ
+	DamageEffect* _damageeffect; // ダメージエフェクトオブジェクトへのポインタ
+	LandingEffect* _landingeffect; // 着地エフェクトオブジェクトへのポインタ
+	Dasheffect* _dasheffect; // ダッシュエフェクトオブジェクトへのポインタ
+	SceneGameEndingScenario* _endingScenario; // エンディングシナリオシーンへのポインタ
+	SceneGameOpeningScenario* _openingScenario; // オープニングシナリオシーンへのポインタ
+	SceneGameOver* _gameover; // ゲームオーバーシーンへのポインタ
+	SceneGameClear* _gameclear; // ゲームクリアシーンへのポインタ
+	SceneGameStageClear* _stageclear; // ステージクリアシーンへのポインタ
+	Player* _player; // プレイヤーオブジェクトへのポインタ
+	Enemy1NoMove* _enemy1NoMove; // エネミー1動かないオブジェクトへのポインタ
+	BossBullet* _bossBullet; // ボスの弾オブジェクトへのポインタ
+	Boss3* _boss3; // ボス3オブジェクトへのポインタ
+	Boss2* _boss2; // ボス2オブジェクトへのポインタ
+	Boss1* _boss1; // ボス1オブジェクトへのポインタ
+	Bullet* _bullet; // エネミーの弾オブジェクトへのポインタ
+	Enemy* _enemy; // エネミーオブジェクトへのポインタ
+	Enemy2* _enemy2; // エネミー2オブジェクトへのポインタ
+	SceneGameMain* _gameMain; // ゲームメインシーンへのポインタ
+	SceneGameMiddleScenario* _middleScenario; // ミドルシナリオシーンへのポインタ
+	LaunchPad* _launchPad; // 発射台オブジェクトへのポインタ
+	SoundItemBGM* _bgm; // BGMオブジェクトへのポインタ
+	SoundItemSE* _se; // SEオブジェクトへのポインタ
+	SoundItemVoice* _voice; // ボイスオブジェクトへのポインタ
+};

@@ -1,0 +1,215 @@
+/*********************************************************************/
+// * \file   scenegamemenu.cpp
+// * \brief  メニュークラス
+// *
+// * \author 鈴木裕稀
+// * \date   2025/7/22
+ /*********************************************************************/
+
+#include "gamemain.h"
+#include "scenegamemenu.h"
+#include "scenegamemain.h"
+#include <vector>
+#include <string>
+
+// コンストラクタ
+SceneGameMenu::SceneGameMenu()
+{
+	_cgbg = LoadGraph("res/menu/Bg_Menu.png");											// 背景画像の読み込み
+	_cgarrow = LoadGraph("res/arrow.png");												// 選択カーソルの画像読み込み
+	_cgselect[0] = LoadGraph("res/menu/Restart.png");									// リスタートの画像読み込み
+	_cgselect[1] = LoadGraph("res/menu/Return to Title.png");							// タイトルへ戻る画像読み込み
+	_cgselect[2] = LoadGraph("res/uiHeart.png");										// 選択カーソルの画像読み込み
+
+	_select = 0;																		// 選択中の項目
+	_selectgamemenu = GameMenu::NONE;													// 選択されたメニュー項目
+
+	_isgamemenu = false;																// メニュー状態の初期化
+
+	_se			  = new SoundItemSE("res/se/SE_AButton.mp3", "ボタン");							// 決定音
+	_secursormove = new SoundItemSE("res/se/se_title_cursor.mp3", "cursor_move");		// カーソル移動音
+
+	_itemscale[0] = 0.9f;																// メニュー項目のスケール
+	_itemscale[1] = 0.9f;																// メニュー項目のスケール
+	_itemscale[2] = 0.9f;																// メニュー項目のスケール
+
+	_selscale = 1.0f;																	//選択されているメニュー項目の拡大率
+	_lerp = 0.20f;																		//メニュー項目の拡大率の補間係数
+
+	_base_x = 610;																		// メニュー項目のX座標
+	_base_y = 735;																		// メニュー項目のY座標
+	_offset_y = 100;																		// メニュー項目の間隔
+}
+
+// デストラクタ
+SceneGameMenu::~SceneGameMenu()
+{
+	// SEカーソル音の解放
+	if(_secursormove)				//SEが存在する場合
+	{ 
+		delete _secursormove;		// メモリ解放
+		_secursormove = nullptr;	// ポインタをnullptrに設定
+	}
+	DeleteGraph(_cgbg);				// 背景画像の解放
+	DeleteGraph(_cgselect[0]);		// リスタートの画像解放
+	DeleteGraph(_cgselect[1]);		// タイトルへ戻る画像解放
+	DeleteGraph(_cgselect[2]);		//モード選択画像解放
+	DeleteGraph(_cgarrow);			// 選択カーソルの画像解放
+}
+
+// 入力処理
+void SceneGameMenu::Input()
+{
+	// メニュー開閉ボタンが押された場合
+	if (gPad._trg & PAD_INPUT_8)						// 8ボタンが押された場合
+	{
+		// メニューが閉じている場合
+		if (!_isgamemenu)								// メニューが閉じているかどうか？
+		{
+			// メニューを開く
+			_isgamemenu = true;							// メニューを開く
+			_select = 0;								// 開いたときは先頭選択にする
+			if(_se)										// SEが存在する場合
+			{ 
+				_se->Play();							// 決定音を再生
+			}
+		}
+		else
+		{
+			// メニューを閉じる
+			if (_se)									// SEが存在する場合
+			{ 
+				_se->Play();							// 決定音を再生
+			}
+			_selectgamemenu = GameMenu::RESTART;		// メニューを閉じてゲーム再開を選択したことにする
+		}
+	}
+}
+
+// 選択リセット
+void SceneGameMenu::ResetSelect()
+{
+	_selectgamemenu = GameMenu::NONE;		// 選択リセット
+}
+
+
+// 処理
+void SceneGameMenu::Process()
+{
+	int select = _select;
+	// メニューが表示されていない場合は処理しない
+	if (!_isgamemenu)
+	{
+		return;													//何もしない
+	}
+	// メニュー操作
+	if (gPad._trg & PAD_INPUT_UP && _select > 0)				// 上ボタンが押された場合
+	{
+		_select--;												// 選択を一つ上に移動
+	}
+	if (gPad._trg & PAD_INPUT_DOWN && _select < 2)				// 下ボタンが押された場合
+	{
+		_select++;												// 選択を一つ下に移動
+	}
+	// カーソル移動音再生
+	if (_select != select && _secursormove)						// 選択が変わった場合
+	{
+		_secursormove->Play();									// カーソル移動音を再生
+	}
+
+	if (gPad._trg & PAD_INPUT_1)								// 決定ボタンが押された場合
+	{
+		// SE再生
+		if (_se)												// SEが存在する場合
+		{
+			_se->Play();										// 決定音を再生
+		}
+		// 選択されたメニュー項目を設定
+		switch (_select)
+		{
+			case 0:												// ゲームスタート
+			{
+				_selectgamemenu = GameMenu::RESTART;			// ゲーム再開
+				break;
+			}
+			case 1:												// タイトルへ戻る
+			{
+				_selectgamemenu = GameMenu::TITLE;				// タイトルへ戻る
+				break;
+			}
+			case 2:												// モード選択
+			{
+				_selectgamemenu = GameMenu::MODE;				// モード選択へ
+				break;
+			}
+			default:											// それ以外
+			{
+				_selectgamemenu = GameMenu::NONE;				// 何も選択されていない
+				break;
+			}
+		}
+	}
+
+	// メニュー項目の拡大率を補間で変更
+	for (int i = 0; i <= 2; ++i)
+	{
+		float target;
+		// 選択されている項目は拡大、されていない項目は縮小
+		if (i == _select)										// 選択されている場合
+		{
+			target = _selscale;									// 拡大率
+		}
+		else
+		{
+			target = 0.9f;										// 縮小率
+		}
+		_itemscale[i] += (target - _itemscale[i]) * _lerp;		// 補間で拡大率を変更
+	}
+}
+
+// 描画
+void SceneGameMenu::Draw()
+{
+	// メニューが表示されていない場合は描画しない
+	if (!_isgamemenu)																// メニューが表示されていない場合
+	{
+		return;																		// メニューが表示されていない場合は描画しない
+	}
+
+	DrawGraph(0, 0, _cgbg, TRUE);													// 背景描画
+
+	// メニュー項目の描画
+	for (int i = 0; i <=2 ; ++i)
+	{
+		int y = _base_y + i * _offset_y;												// メニュー項目のY座標
+		int w, h;
+		GetGraphSize(_cgselect[i], &w, &h);											// メニュー項目のサイズ取得
+
+		float sc = _itemscale[i];													// メニュー項目のスケール
+		int drawW = static_cast<int>(w * sc);										// 描画サイズ(幅)
+		int drawH = static_cast<int>(h * sc);										// 描画サイズ(高さ)
+
+		int dx = _base_x + (w - drawW) / 2;											// 描画位置(X座標)
+		int dy = y + (h - drawH) / 2;												// 描画位置(Y座標)
+
+		// 選択されている項目は明るく、されていない項目は暗く描画
+		if (i == _select)															// 選択されている場合
+		{
+			SetDrawBright(255, 255, 255);											// 明るく描画
+		}
+		else
+		{
+			SetDrawBright(170, 170, 170);											// 暗く描画
+		}
+
+		DrawExtendGraph(dx, dy, dx + drawW, dy + drawH, _cgselect[i], TRUE);		// メニュー項目の描画
+
+		// 選択されている項目の左に矢印を描画
+		if (i == _select)															// 選択されている場合
+		{
+			SetDrawBright(255, 255, 255);											// 明るく描画
+			DrawGraph(_base_x - 100, y + 20, _cgarrow, TRUE);						// 矢印の描画
+		}
+	}
+	SetDrawBright(255, 255, 255);													// 明るさリセット
+}

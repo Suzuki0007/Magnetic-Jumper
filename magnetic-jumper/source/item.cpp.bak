@@ -1,0 +1,120 @@
+#include "item.h"
+#include "mydraw.h"
+#include "gamemain.h"
+
+Item::Item(SceneGameMain* scene) : CharaBase(), _scenegamemain(scene)
+{
+	_pos = VGet(0, 0, 0);            // 基点 = 中心
+	_rect = { 0, 0, 96, 96 };   // 幅高 64 の中心配置
+	// 配列初期化（未使用= -1）
+	for (int i = 0; i < kAnimFrames; ++i) _cgItem[i] = -1;
+
+	// 60 コマ分割でロード（横 60, 縦 1, 各 64x64）
+	LoadDivGraph("res/animation/Healx.png", kAnimFrames, kAnimFrames, 1, 96, 96, _cgItem);
+
+	_animFrame = 0;
+	_animWait = 2;  // 5フレで1コマ進む（= 12fps）。好みで調整
+	_animCnt = 0;
+	_maxhp = 1;
+	_hp = _maxhp;
+	_respawnDelay = 600;
+	_respawnTimer = 0;
+	_use = true;
+	_debugViewCollision = 0;				// 体力
+	_itemse = new SoundItemSE("res/se/SE_Heal.mp3", "itemget");
+}
+
+Item::~Item()
+{
+	if (_itemse) { _itemse->Stop(); /* safety */ delete _itemse; _itemse = nullptr; }
+	for (int i = 0; i < kAnimFrames; ++i)
+	{
+		if (_cgItem[i] != -1) { DeleteGraph(_cgItem[i]); _cgItem[i] = -1; }
+	}
+}
+
+void Item::Input()
+{
+	if(gPad._trg & PAD_INPUT_4)
+	{	// [a]キーでコリジョン表示切替
+		_debugViewCollision = 1 - _debugViewCollision;	// 0と1を入れ替える
+	}
+}
+
+void Item::OnPicked(bool playSE /*= true*/)
+{
+	// 既に消滅中なら無視
+	if(_hp == 0) return;
+
+	// 消える
+	_hp = 0;
+	_use = false;
+	_respawnTimer = _respawnDelay;
+
+	//エフェクトを発生させる
+	int effectMot = PT_EFFECT_ALL_LIFE;
+	_scenegamemain->AddLifeEffect(VGet(_pos.x, _pos.y, 0.0f), effectMot);
+
+	// 効果音は Scene 側で鳴らすか、ここで鳴らすか制御可能にした
+	if(playSE && _itemse)
+	{
+		_itemse->Play(); // 効果音を鳴らす（1度だけ）
+	}
+}
+
+void Item::Process()
+{
+	// 非表示（取得済み）ならリスポーン処理のみ行う
+	if(!_use || _hp <= 0)
+	{
+		// タイマーが立っていればカウントダウン
+		if(_respawnTimer > 0)
+		{
+			_respawnTimer--;
+			if(_respawnTimer == 0)
+			{
+				// 復活
+				_hp = _maxhp;
+				_use = true;
+				// 効果音が鳴りっぱなしなら止める
+				if(_itemse) _itemse->Stop();
+			}
+		}
+		return;
+	}
+	// アニメーション更新
+	if (++_animCnt >= _animWait)
+	{
+		_animCnt = 0;
+		_animFrame = (_animFrame + 1) % kAnimFrames;
+	}
+	// 通常時の振る舞いがあればここに追加
+}
+
+
+
+void Item::Draw(MATRIX mView)
+{
+	// _use が false なら当たり判定も描画も行わない
+	if(!_use || _hp <= 0) return;
+
+	const int handle = _cgItem[_animFrame];
+	if (handle == -1) return;
+	VECTOR world = VGet(_pos.x + _rect.w / 2.0f, _pos.y + _rect.h / 2.0f, 0.0f);
+	MyDrawModiGraph(mView, world, 1.f, 0.f, _rect.w, _rect.h, handle);
+
+	if(_debugViewCollision)
+	{
+		MYRECT rc;
+		rc.x = static_cast<int>(_pos.x + _rect.x);
+		rc.y = static_cast<int>(_pos.y + _rect.y);
+		rc.w = _rect.w;
+		rc.h = _rect.h;
+
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, 128);
+		MyDrawBox(mView, rc.x, rc.y, rc.x + rc.w, rc.y + rc.h, GetColor(255, 255, 0), TRUE);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		// 枠線
+		MyDrawBox(mView, rc.x, rc.y, rc.x + rc.w, rc.y + rc.h, GetColor(128, 64, 0), FALSE);
+	}
+}

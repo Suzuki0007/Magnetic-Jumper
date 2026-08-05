@@ -1,0 +1,15 @@
+#pragma once
+#include "charabase.h"
+
+class BossBullet : public CharaBase
+{
+	public:
+	BossBullet();			// コンストラクタ
+	virtual ~BossBullet();	// デストラクタ
+	virtual void Input() override;	// 入力
+	virtual void Process() override;	// 計算
+	virtual void Draw(MATRIX mView) override;	// 描画
+protected:
+	int _cgBossBullet[_PT_EFFECT_ALLNUM_]; // 弾画像
+};
+

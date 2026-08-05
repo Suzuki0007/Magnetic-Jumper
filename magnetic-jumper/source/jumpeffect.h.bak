@@ -1,0 +1,13 @@
+#pragma once
+#include "effect.h"
+
+class JumpEffect : public Effect
+{
+	public:
+	JumpEffect();
+	~JumpEffect();
+
+	void Process() override;
+	void Draw(MATRIX mView) override;
+};
+

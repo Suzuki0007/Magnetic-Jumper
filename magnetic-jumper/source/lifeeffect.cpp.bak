@@ -1,0 +1,90 @@
+#include "lifeeffect.h"
+#include "mydraw.h"
+#include "framedata.h"
+#include "motiondata.h"
+
+// コンストラクタ
+LifeEffect::LifeEffect() : Effect()
+{
+	_pos = VGet(0, 0, 0);	// 配置座標
+	_rect = { 0, 0, 64, 64 }; // 当たり判定矩形
+	_use = false;				// 使用中
+	_motId = PT_EFFECT_ALL_LIFE;					// モーションID
+	_animcnt = 0;				// アニメーションカウンタ
+	_motcnt = 0;				// モーションカウンタ
+	LoadDivGraph("res/effect/EF_HealGet.png", 39, 39, 1, 128, 128, &_cgEffect[PT_EFFECT_LIFE]); // ライフエフェクト
+}
+
+// デストラクタ
+LifeEffect::~LifeEffect()
+{
+
+}
+
+// 計算
+void LifeEffect::Process()
+{
+	int motChg = -1;
+	switch (_motId)
+	{
+		case PT_EFFECT_ALL_LIFE:
+		{
+			motChg = -1; // 変更なし
+			break;
+		}
+	}
+
+	// モーションは変更されないか？
+	if (motChg == -1 || motChg == _motId)
+	{
+		_animcnt++;
+		if (tblMotion[_motId].item[_motcnt].frameCnt <= _animcnt)
+		{
+			_motcnt++;
+			_animcnt = 0;
+			int loop = 1;
+			while (loop == 1)
+			{
+				switch (tblMotion[_motId].item[_motcnt].frameId)
+				{
+					case CHARA_MOTION_CMD_DELETE:
+					{
+						_use = false; // 使用中フラグを折る
+						loop = 0;
+						break;
+					}
+					default:
+					{
+						loop = 0;
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	if(motChg != -1 && motChg != _motId)
+	{
+		ChangeMotion(motChg);
+	}
+}
+
+// 描画
+void LifeEffect::Draw(MATRIX mView)
+{
+	if (!_use) return;
+	int x, y;
+	int frameId = SearchFrame(tblMotion[_motId].item[_motcnt].frameId);
+	int cgId = tblFrame[frameId].cgId;
+	if(tblMotion[_motId].mirror_lr == 0)
+	{
+		// しない
+		x = static_cast<int>(_pos.x - tblFrame[frameId].cx);
+		y = static_cast<int>(_pos.y - tblFrame[frameId].cy);
+		VECTOR world = VGet(static_cast<float>(x), static_cast<float>(y), 0.0f);
+		world.x += tblFrame[frameId].w / 2;
+		world.y += tblFrame[frameId].h / 2;
+		MyDrawModiGraph(mView, world, 1.f, 0.f, tblFrame[frameId].w, tblFrame[frameId].h, _cgEffect[cgId]);
+	}
+
+}

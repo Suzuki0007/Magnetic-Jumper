@@ -1,0 +1,32 @@
+#pragma once
+#include "charabase.h"
+
+class SceneGameMain;
+
+class Item : public CharaBase
+{
+public:
+	Item(SceneGameMain* scene);
+	virtual~Item();
+	virtual void Input()override;             // 入力
+	virtual void Process()override;           // 更新
+	virtual void Draw(MATRIX mView)override;             // 描画
+
+	// アイテム取得時の処理
+	// playSE : 取得時に効果音を鳴らすか（Scene 側でプレイヤーの状態を見て制御）
+	void OnPicked(bool playSE = true);
+	bool IsActive() const { return _hp > 0; }
+
+protected:
+	int _respawnTimer;   // 残り復活カウント
+	int _respawnDelay;   // 復活までのフレーム(初期値60)
+	SoundItemSE* _itemse; // 効果音
+	SceneGameMain* _scenegamemain; // シーンへのポインタ
+private:
+	// 画像とアニメーション
+	static constexpr int kAnimFrames = 60;
+	int _cgItem[kAnimFrames];
+	int _animFrame;      // 0..59
+	int _animWait;       // 何フレームごとに切り替えるか
+	int _animCnt;        // カウンタ
+};

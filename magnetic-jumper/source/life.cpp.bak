@@ -1,0 +1,64 @@
+#include "life.h"
+
+//コンストラクタ
+Life::Life()
+{
+	_cglife[0] = LoadGraph("res/HP_Green/HP0x.png");//ライフ初期値
+	_cglife[1] = LoadGraph("res/HP_Green/HP1x.png");//ライフ1
+	_cglife[2] = LoadGraph("res/HP_Green/HP2x.png");//ライフ2
+	_cglife[3] = LoadGraph("res/HP_Green/HP3x.png");//ライフ3
+	_pos = VGet(377, 0, 0);//ライフの座標
+	_player = nullptr;
+}
+
+//デストラクタ
+Life::~Life()
+{
+	for(int i = 0; i < LIFE_MAX; i++)
+	{
+		DeleteGraph(_cglife[i]);//ライフ画像削除
+	}
+}
+
+//描画
+void Life::Draw(Player* player)
+{
+	switch(player->GetHP())//プレイヤーのライフに応じて
+	{
+		case 0:
+		{
+			_pos.x = 377;
+			_pos.y = 0;
+			DrawGraph(static_cast<int>(_pos.x), static_cast<int>(_pos.y), _cglife[0], TRUE);//ライフ描画
+			break;
+		}
+		case 1:
+		{
+			_pos.x = 377;
+			_pos.y = 0;
+			DrawGraph(static_cast<int>(_pos.x), static_cast<int>(_pos.y), _cglife[1], TRUE);//ライフ描画
+			break;
+		}
+		case 2:
+		{
+			_pos.x = 377;
+			_pos.y = 0;
+			DrawGraph(static_cast<int>(_pos.x), static_cast<int>(_pos.y), _cglife[2], TRUE);//ライフ描画
+			break;
+		}
+		case 3:
+		{
+			_pos.x = 377;
+			_pos.y = 0;
+			DrawGraph(static_cast<int>(_pos.x), static_cast<int>(_pos.y), _cglife[3], TRUE);//ライフ描画
+			break;
+		}
+		default:
+		{
+			_pos.x = 377;
+			_pos.y = 0;
+			DrawGraph(static_cast<int>(_pos.x), static_cast<int>(_pos.y), _cglife[3], TRUE);//ライフ描画
+			break;
+		}
+	}
+}

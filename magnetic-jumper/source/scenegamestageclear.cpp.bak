@@ -1,0 +1,80 @@
+/*********************************************************************/
+// * \file   scenegamestageclear.cpp
+// * \brief  ステージクリアクラス
+// *
+// * \author 鈴木裕稀
+// * \date   2025/9/18
+ /*********************************************************************/
+
+#include <DxLib.h>
+#include "gamepad.h"
+#include "gamemain.h"
+#include "scenegamemain.h"
+#include "scenegamestageclear.h"
+#include "scenegamemiddlescenario.h"
+
+// コンストラクタ
+SceneGameStageClear::SceneGameStageClear(int stageNo)
+{
+	_soundPlayed = false;								// SE再生フラグを立てる
+	_stageNo = stageNo; // ステージ番号を設定
+	_cgBg = LoadGraph("res/Stageclear.png");		// ステージクリアの背景画像の読み込み
+	_se = new SoundItemSE("res/se/ClearSe.mp3", "stageclear"); // SEの読み込み
+	ColorFadeIn(20);
+}
+
+// デストラクタ
+SceneGameStageClear::~SceneGameStageClear()
+{
+	DeleteGraph(_cgBg);		// 背景画像の解放
+}
+
+// 入力処理
+void SceneGameStageClear::Input()
+{
+	//何もしない
+}
+
+// 更新処理
+void SceneGameStageClear::Process()
+{
+	// 非同期読み込み完了を待ってからBGMを再生する（ロード中はBGMを流さない）
+	if(_se && !_soundPlayed)
+	{
+		if(gGlobal != nullptr && gGlobal->IsLoadFinish() != 0)
+		{
+			_se->Play();
+			_soundPlayed = true;
+		}
+	}
+
+	if(gPad._trg & PAD_INPUT_1) // ゲームパッドの1番ボタンが押されたら
+	{
+		SceneBase* scene = nullptr; // シーンのポインタを初期化
+		switch(_stageNo)
+		{
+			case 1:
+			{
+				_se->Stop();
+				// ステージ1のゲームクリア
+				SceneBase* scene = new SceneGameMiddleScenario(1);
+				ChangeScene(scene); // シーンを変更
+				break;
+			}
+			case 2:
+			{
+				_se->Stop();
+				// ステージ2のゲームクリア
+				scene = new SceneGameMiddleScenario(2);
+				ChangeScene(scene); // シーンを変更
+				break;
+			}
+		}
+	}
+}
+
+// 描画処理
+void SceneGameStageClear::Draw()
+{
+	DrawGraph(0, 0, _cgBg, FALSE); // 背景画像を描画
+}

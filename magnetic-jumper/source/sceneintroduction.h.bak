@@ -1,0 +1,19 @@
+#pragma once
+#include "scenebase.h"
+
+class SceneIntroDuction : public SceneBase
+{
+public:
+	SceneIntroDuction();			// コンストラクタ
+	virtual ~SceneIntroDuction();	// デストラクタ
+	virtual void	Input()override;	// 入力
+	virtual void	Process()override;	// 計算
+	virtual void	Draw()override;		// 描画
+protected:
+	int _IntroDuctionMovie;		//紹介ムービー
+	int _cgskip; // スキップボタン画像
+	int _skipX; // スキップボタンX座標
+	int _skipY; // スキップボタンY座標
+	bool _skip; // シナリオスキップフラグ
+};
+

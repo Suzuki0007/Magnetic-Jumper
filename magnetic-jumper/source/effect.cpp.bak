@@ -1,0 +1,59 @@
+#include "effect.h"
+#include "framedata.h"
+#include "motiondata.h"
+
+// コンストラクタ
+Effect::Effect() : CharaBase()
+{
+	_pos = VGet(0, 0, 0);	// 配置座標
+	_use = false;			// 使用中なら1, 使用していないなら0
+	_motId = -1;	// モーションID。初期は走るエフェクト
+	_motcnt = 0;			// モーションカウンタ。0から
+	_animcnt = 0;			// アニメーションカウンタ。0から
+	for (int i = 0; i < _PT_EFFECT_ALLNUM_; i++)
+	{
+		_cgEffect[i] = 0;
+	}
+}
+
+// デストラクタ
+Effect::~Effect()
+{
+	for (int i = 0; i < _PT_EFFECT_ALLNUM_; i++)
+	{
+		DeleteGraph(_cgEffect[i]);
+	}
+}
+
+// 計算
+void Effect::Process()
+{
+	// 何もしない
+}
+
+// 描画
+void Effect::Draw(MATRIX mView)
+{
+	//何もしない
+}
+
+void Effect::SetEffect(VECTOR pos, int motId, int arrow, bool use)
+{
+	_pos = pos;		// 配置座標
+	//_type = 0;			// キャラタイプはエフェクト
+	_arrow = arrow;			// 向き。右向き
+	_motId = motId;				// モーションID。初期は走るエフェクト
+	_motcnt = 0;			// モーションカウンタ。0から
+	_animcnt = 0;			// アニメーションカウンタ。0から
+	_use = use;				// 使用中なら1, 使用していないなら0
+}
+
+void Effect::SetNoArrowEffect(VECTOR pos, int motId, bool use)
+{
+	_pos = pos;		// 配置座標
+	_motId = motId;				// モーションID。初期は走るエフェクト
+	_motcnt = 0;			// モーションカウンタ。0から
+	_animcnt = 0;			// アニメーションカウンタ。0から
+	_use = use;				// 使用中なら1, 使用していないなら0
+}
+

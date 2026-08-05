@@ -1,0 +1,122 @@
+ /*********************************************************************/
+// * \file   scenegameendingscenario.cpp
+// * \brief  エンディングシナリオクラス
+// *
+// * \author 鈴木裕稀
+// * \date   2025/8/2
+ /*********************************************************************/
+
+#include "scenegameendingscenario.h"
+#include "scenegameclear.h"
+#include "gamemain.h"
+#include "gamepad.h"
+#include <DxLib.h>
+
+//コンストラクタ
+SceneGameEndingScenario::SceneGameEndingScenario(int stageNo)
+{
+	_stageNo = stageNo;								// ステージ番号を保存
+	_cgBg[0] = LoadGraph("res/Ending/ED_Story2.png");				// エンディングシナリオ1の背景画像を読み込み
+	_cgBg[1] = LoadGraph("res/Ending/ED_Story.png");				// エンディングシナリオ2の背景画像を読み込み
+	
+	_bgm	= new SoundItemBGM("res/bgm/BGM_ED.mp3", "ending"); // BGMクラスのインスタンスを作成
+	_voice1 = new SoundItemOneShot("res/voice/nabi/end.wav", "voice1"); // 1ボイスクラスのインスタンスを作成
+	_voice2 = new SoundItemOneShot("res/voice/ne-su/PL_ED.wav", "voice2"); // 2ボイスクラスのインスタンスを作成
+	_se		= new SoundItemSE("res/se/SE_AButton.mp3", "pagebutton"); // SEクラスのインスタンスを作成
+	_soundPlayed = false;								// BGM再生フラグを立てる
+
+	_pageNo = 0;										// 現在のページ番号を初期化
+	_step = 0; // ステップ初期化
+	ColorFadeIn(20);
+}
+
+// デストラクタ
+SceneGameEndingScenario::~SceneGameEndingScenario()
+{
+	// 背景画像の解放
+	for (int i = 0; i < ENDING_SCENARIO_MAX; i++)
+	{
+		if(_cgBg[i] != -1) 		// 画像が読み込まれている場合のみ
+		{
+			DeleteGraph(_cgBg[i]); // 背景画像の解放
+		}
+	}
+}
+
+// 入力処理
+void SceneGameEndingScenario::Input()
+{
+	//何もしない
+}
+
+// 更新処理
+void SceneGameEndingScenario::Process()
+{
+	// 非同期読み込み完了を待ってからBGMを再生する（ロード中はBGMを流さない）
+	if(_bgm && !_soundPlayed)
+	{
+		if(gGlobal != nullptr && gGlobal->IsLoadFinish() != 0)
+		{
+			_bgm->SetVolume(120); // 0-255（デフォルトは160）
+			_bgm->Play();
+			_voice1->Play();
+			_soundPlayed = true;
+		}
+	}
+
+	// ステップ管理：0が通常入力受付、1がフェードアウト中
+	switch(_step)
+	{
+		case 0:
+		{
+			if(gPad._trg & PAD_INPUT_1) // ゲームパッドの1番ボタンが押されたら
+			{
+				switch (_pageNo)
+				{
+					case 0:
+					{
+						_voice1->Stop();
+						_voice2->Play();
+						_pageNo++; // 2ページ目へ
+						break;
+					}
+					case 1:
+					{
+						// フェードアウトを開始してからシーン切り替えを行う
+						_bgm->Stop();
+						ColorFadeOut(0, 0, 0, 60); // 60フレームでフェードアウト
+						_step = 1; // フェード待ちへ
+						break;
+					}
+				}
+			}
+
+			if (gPad._trg & PAD_INPUT_3) // ゲームパッドの3番ボタン（スキップ）
+			{
+				// スキップしてフェードアウト
+				_bgm->Stop();
+				ColorFadeOut(0, 0, 0, 60);
+				_step++;
+			}
+
+			break;
+		}
+		case 1:
+		{
+			// フェードアウト完了を待つ
+			if (IsColorFade() == 0)
+			{
+				// フェードが完了したら次のシーンへ
+				SceneBase* scene = new SceneGameClear(); // シーンをゲームクリアへ変更
+				ChangeScene(scene); // シーンを変更
+			}
+			break;
+		}
+	}
+}
+
+// 描画処理
+void SceneGameEndingScenario::Draw()
+{
+	DrawGraph(0, 0, _cgBg[_pageNo], FALSE); // 背景画像を描画
+}

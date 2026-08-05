@@ -1,0 +1,289 @@
+/*********************************************************************/
+// * \file   scenegamemiddlescenario.cpp
+// * \brief  中間シナリオクラス
+// *
+// * \author 鈴木裕稀
+// * \date   2025/7/30
+ /*********************************************************************/
+
+#include "scenegamemiddlescenario.h"
+#include "gamemain.h"
+#include "scenegamemain.h"
+#include "gamepad.h"
+#include "DxLib.h"
+
+// コンストラクタ
+SceneGameMiddleScenario::SceneGameMiddleScenario(int stageNo)
+{
+	_stageNo = stageNo; // ステージ番号を保存
+	_skip = false; // シナリオスキップフラグを初期化
+	_soundPlayed = false; // BGM再生フラグを立てる
+
+	switch(_stageNo)
+	{
+		case 1:
+		{
+			_cgBg[0] = LoadGraph("res/Middle/Stage_Story1.png");		// シナリオ1の背景画像の読み込み
+			_cgBg[1] = LoadGraph("res/Middle/Stage_Story2.png");		// シナリオ2の背景画像の読み込み
+			_cgBg[2] = LoadGraph("res/MisshioStart.png");		// シナリオ3の背景画像の読み込み
+			_bgm	 = new SoundItemBGM("res/bgm/maou_bgm_cyber22.mp3", "opening"); // BGMクラスのインスタンスを作成
+			_oneshot = new SoundItemOneShot("res/voice/MissionSart.wav", "start"); // ボイスクラスのインスタンスを作成
+			_voice1  = new SoundItemOneShot("res/voice/nabi/yarimasita.wav", "voice1"); // 1ボイスクラスのインスタンスを作成
+			_voice2  = new SoundItemOneShot("res/voice/ne-su/PL_go.wav", "voice2"); // 2ボイスクラスのインスタンスを作成
+			_se		 = new SoundItemSE("res/se/SE_AButton.mp3", "pagebutton"); // SEクラスのインスタンスを作成
+			break;
+		}
+		case 2:
+		{
+			_cgBg2[0] = LoadGraph("res/Middle/BossStory1.png");		// シナリオ1の背景画像の読み込み
+			_cgBg2[1] = LoadGraph("res/Middle/BossStory2.png");		// シナリオ2の背景画像の読み込み
+			_cgBg2[2] = LoadGraph("res/Middle/BossStory3.png");		// シナリオ3の背景画像の読み込み
+			_cgBg2[3] = LoadGraph("res/Middle/BossStory4.png");		// シナリオ4の背景画像の読み込み
+			_cgBg2[4] = LoadGraph("res/MisshioStart.png");		// シナリオ5の背景画像の読み込み
+			_bgm	 = new SoundItemBGM("res/bgm/maou_bgm_cyber22.mp3", "opening"); // BGMクラスのインスタンスを作成
+			_oneshot = new SoundItemOneShot("res/voice/MissionSart.wav", "start"); // ボイスクラスのインスタンスを作成
+			_voice2  = new SoundItemOneShot("res/voice/nabi/arega.wav", "voice2"); // 2ボイスクラスのインスタンスを作成
+			_voice3  = new SoundItemOneShot("res/voice/boss/BOSS_haijyo.wav", "voice3"); // boss前3ボイスクラスのインスタンスを作成
+			_voice4  = new SoundItemOneShot("res/voice/ne-su/PL_Battle.wav", "voice4"); // boss前4ボイスクラスのインスタンスを作成
+			_se		 = new SoundItemSE("res/se/SE_AButton.mp3", "pagebutton"); // SEクラスのインスタンスを作成
+			break;
+		}
+	}
+
+	_pageNo = 0; // 現在のページ番号を初期化
+	ColorFadeIn(30);
+}
+
+// デストラクタ
+SceneGameMiddleScenario::~SceneGameMiddleScenario()
+{
+	//画像の解放
+	//シナリオ1画像
+	for(int i = 0; i < MIDDLE_SCENARIO1_MAX; i++)
+	{
+		if(_cgBg[i] != -1)			// 画像が読み込まれている場合のみ
+		{
+			DeleteGraph(_cgBg[i]); // 背景画像の解放
+		}
+	}
+
+	//シナリオ2画像
+	for(int i = 0; i < MIDDLE_SCENARIO2_MAX; i++)
+	{
+		if(_cgBg[i] != -1)			// 画像が読み込まれている場合のみ
+		{
+			DeleteGraph(_cgBg[i]); // 背景画像の解放
+		}
+	}
+}
+
+// 入力処理
+void SceneGameMiddleScenario::Input()
+{
+	// 何もしない
+}
+
+// 更新処理
+void SceneGameMiddleScenario::Process()
+{
+	// 非同期読み込み完了を待ってからBGMを再生する（ロード中はBGMを流さない）
+	if (_bgm && !_soundPlayed)
+	{
+		if (gGlobal != nullptr && gGlobal->IsLoadFinish() != 0)
+		{
+			_bgm->SetVolume(100); // 0-255（デフォルトは160）
+			_soundPlayed = true;
+			_bgm->Play();
+			if (_voice1 != nullptr)
+			{
+				_voice1->Play(); // 1ボイスを再生
+			}
+		}
+	}
+
+	if (_skip)
+	{
+		if(gPad._trg & PAD_INPUT_1)
+		{
+			// ミッション開始音を鳴らす（あれば）
+			if(_oneshot) _oneshot->Play();
+			// 待ちが終わったらシーン遷移
+			switch(_stageNo)
+			{
+			case 1:
+			{
+				SceneBase* scene = new SceneGameMain(2);
+				ChangeScene(scene);
+				return;
+			}
+			case 2:
+			{
+				SceneBase* scene = new SceneGameMain(3);
+				ChangeScene(scene);
+				return;
+			}
+			}
+		}
+	}
+
+	switch(_stageNo)
+	{
+		case 1:
+		{
+			// 1ボタンでページ進行
+			if (gPad._trg & PAD_INPUT_1) // ゲームパッドの1番ボタンが押されたら
+			{
+				switch (_pageNo)
+				{
+				case 0:
+				{
+					_se->Play(); // ページ送りSE再生
+					if (_voice1) _voice1->Stop(); // 1ボイスを停止
+					if (_voice2) _voice2->Play(); // 2ボイスを再生
+					_pageNo++; // ページ番号を進める
+					break;
+				}
+				case 1:
+				{
+					_se->Stop();
+					_se->Play(); // ページ送りSE再生
+					if (_voice2) _voice2->Stop(); // 2ボイスを停止
+					if (_bgm) _bgm->Stop();			// BGMを停止
+					_pageNo++; // ページ番号を進める
+					break;
+				}
+				case 2:
+				{
+					_se->Stop();
+					_pageNo++; // ページ番号を進める
+					if (_oneshot) _oneshot->Play(); // ミッションスタートのボイスを再生
+					SceneBase* scene = new SceneGameMain(2); // 次シーンを生成
+					ChangeScene(scene); // シーンを変更
+					break;
+				}
+				}
+			}
+
+			// 3ボタンは常にスキップとして扱う（1ボタンのブロック外）
+			if (gPad._trg & PAD_INPUT_3) // ゲームパッドの3番ボタンが押されたら
+			{
+				if (!_skip)
+				{
+					_skip = true; // スキップフラグを立てる
+					// 最後の画像（MissionStart）を表示する
+					_pageNo = 2;
+					// 停止すべき音声/音楽を止める
+					if (_voice1) _voice1->Stop();
+					if (_voice2) _voice2->Stop();
+					if (_bgm) _bgm->Stop();
+					// ミッション開始音を鳴らす（あれば）
+					//if (_oneshot) _oneshot->Play();
+					return;
+				}
+			}
+			break;
+		}
+		case 2:
+		{
+			// 1ボタンでページ進行
+			if (gPad._trg & PAD_INPUT_1) // ゲームパッドの1番ボタンが押されたら
+			{
+				switch (_pageNo)
+				{
+					case 0:
+					{
+						_se->Play(); // ページ送りSE再生
+						if (_voice2) _voice2->Play(); // 2ボイスを再生
+						_pageNo++;
+						break;
+					}
+					case 1:
+					{
+						_se->Stop();
+						_se->Play(); // ページ送りSE再生
+						_voice2->Stop(); // 2ボイスを停止
+						_voice3->Play(); // boss前3ボイスを再生
+						_pageNo++;
+						break;
+					}
+					case 2:
+					{
+						_se->Stop();
+						_se->Play(); // ページ送りSE再生
+						_voice3->Stop(); // boss前3ボイスを停止
+						_voice4->Play(); // boss前4ボイスを再生
+						_pageNo++;
+						break;
+					}
+					case 3:
+					{
+						_se->Stop();
+						_voice4->Stop(); // boss前4ボイスを停止
+						_bgm->Stop();			// BGMを停止
+						_pageNo++;
+						break;
+					}
+					case 4:
+					{
+						_pageNo++; // ページ番号を進める
+						if (_oneshot) _oneshot->Play(); // ミッションスタートのボイスを再生
+						SceneBase* scene = new SceneGameMain(3); // 次シーンを生成
+						ChangeScene(scene); // シーンを変更
+						break;
+					}
+				}
+			}
+
+			// 3ボタンは常にスキップとして扱う（1ボタンのブロック外）
+			if(gPad._trg & PAD_INPUT_3) // ゲームパッドの3番ボタンが押されたら
+			{
+				if (!_skip)
+				{
+					_skip = true; // スキップフラグを立てる
+					// 最後の画像（MissionStart）を表示する
+					_pageNo = 4;
+					// 停止すべき音声/音楽を止める
+					_voice2->Stop();
+					_voice3->Stop();
+					_voice4->Stop();
+					_bgm->Stop();
+					_se->Stop();
+					return;
+				}
+			}
+			break;
+		}
+	}
+}
+
+// 描画処理
+void SceneGameMiddleScenario::Draw()
+{
+	switch (_stageNo)
+	{
+		case 1:
+		{
+			if (_skip)
+			{
+				DrawGraph(0, 0, _cgBg[2], FALSE); // MissionStart画像を描画
+			}
+			else
+			{
+				DrawGraph(0, 0, _cgBg[_pageNo], FALSE); // 背景画像を描画
+			}
+			break;
+		}
+		case 2:
+		{
+			if (_skip)
+			{
+				DrawGraph(0, 0, _cgBg2[4], FALSE); // MissionStart画像を描画
+			}
+			else
+			{
+				DrawGraph(0, 0, _cgBg2[_pageNo], FALSE); // 背景画像を描画
+			}
+			break;
+		}
+	}
+}

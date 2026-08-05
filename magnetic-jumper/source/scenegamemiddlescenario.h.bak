@@ -1,0 +1,38 @@
+/*********************************************************************/
+//* \file   scenegamemiddlescenario.h
+// * \brief  中間シナリオクラス
+// *
+// * \author 鈴木裕稀
+// * \date   2025/7/30
+ /*********************************************************************/
+
+#pragma once
+#include "scenebase.h"
+#include "sounditembgm.h"
+#include "sounditemoneshot.h"
+
+static const int MIDDLE_SCENARIO1_MAX = 3;	// シナリオの最大数
+
+static const int MIDDLE_SCENARIO2_MAX = 5;	// シナリオの最大数
+
+class SceneGameMiddleScenario :  public SceneBase
+{
+public:
+
+	SceneGameMiddleScenario(int stageNo); // コンストラクタ
+	virtual ~SceneGameMiddleScenario(); // デストラクタ
+
+	virtual void Input() override; // 入力処理
+	virtual void Process() override; // 更新処理
+	virtual void Draw() override; // 描画処理
+
+protected:
+	int _cgBg[MIDDLE_SCENARIO1_MAX];	// 背景画像のID
+	int _cgBg2[MIDDLE_SCENARIO2_MAX];	// 背景画像のID
+	SoundItemBGM* _bgm; // BGM
+	SoundItemOneShot* _voice1; // 1ボイス
+	SoundItemOneShot* _voice2; // 2ボイス
+	SoundItemOneShot* _voice3; // boss前3ボイス
+	SoundItemOneShot* _voice4; // boss前4ボイス
+};
+

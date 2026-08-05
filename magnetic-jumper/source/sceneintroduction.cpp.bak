@@ -1,0 +1,130 @@
+#include "sceneintroduction.h"
+#include "gamemain.h"
+#include "scenegametitle.h"
+#include "DxLib.h"
+
+SceneIntroDuction::SceneIntroDuction()
+{
+	_step = 0; // ステップの初期化
+	_stopcnt = 0; // ←追加
+	_skip = false; // 動画スキップフラグの初期化
+	_IntroDuctionMovie = OpenMovieToGraph("res/movie/IntroductionMove.mp4", TRUE); // 紹介ムービーの読み込み
+	_cgskip = LoadGraph("res/XSKIP.png"); // スキップボタン画像の読み込み
+	_skipX = 1735; // スキップボタンのX座標
+	_skipY = 1015; // スキップボタンのY座標
+	ColorFadeIn(30);
+}
+
+SceneIntroDuction::~SceneIntroDuction()
+{
+	// 動画ハンドルが有効なら解放
+	if(_IntroDuctionMovie != -1)
+	{
+		DeleteGraph(_IntroDuctionMovie);
+	}
+	DeleteGraph(_cgskip);
+}
+
+void SceneIntroDuction::Input()
+{
+
+}
+
+void SceneIntroDuction::Process()
+{
+	switch(_step)
+	{
+	case 0:
+	{
+		// 動画ハンドルが有効かチェック
+		if(_IntroDuctionMovie != -1)
+		{
+			if(GetMovieStateToGraph(_IntroDuctionMovie) == 0)
+			{
+				PlayMovieToGraph(_IntroDuctionMovie); // 紹介ムービーの再生
+			}
+			_stopcnt++; // ステップカウンタを進める
+			if(_stopcnt > 60)
+			{
+				_step++; // ステップを進める
+			}
+		}
+		break;
+	}
+	case 1:
+	{
+		// スキップボタン押下でフェードアウト開始（複数回押さない）
+		if((gPad._trg & PAD_INPUT_3) && !_skip)
+		{
+			_skip = true;
+			ColorFadeOut(0, 0, 0, 30); // 黒へ30フレームでフェードアウト
+			// ここで動画を即削除せずフェード完了を待つ
+		}
+
+		// スキップが要求されている場合、フェード終了を待ってから動画を解放して次へ
+		if(_skip)
+		{
+			if(IsColorFade() == 0) // フェードアウトが終了したら
+			{
+				if(_IntroDuctionMovie != -1)
+				{
+					DeleteGraph(_IntroDuctionMovie); // 動画ハンドルの解放
+					_IntroDuctionMovie = -1; // 動画ハンドルを無効にする
+				}
+				_stopcnt = 0;
+				_step++; // 次のステップへ
+			}
+		}
+		else
+		{
+			// 既存の「動画終了検出 -> フェード（または次へ）」の処理があれば維持
+			// ※元コードの GetMovieStateToGraph 判定はそのまま残す（ハンドル有効時のみ）
+			if(_IntroDuctionMovie != -1 && GetMovieStateToGraph(_IntroDuctionMovie) == 0)
+			{
+				// もしここでフェードを行いたければ ColorFadeOut を呼ぶ実装に変更可能
+				if(IsColorFade() == 0)
+				{
+					_stopcnt = 0;
+					_step++;
+				}
+			}
+		}
+		break;
+	}
+	case 2:
+	{
+		//待機処理
+		_stopcnt++; // ステップカウンタを進める
+		if(_stopcnt >= 60) // 60フレーム経過したら
+		{
+			// タイトルシーンに遷移
+			SceneBase* scene = new SceneGameTitle(); // タイトルシーンを生成
+			ChangeScene(scene); // シーンを変更
+		}
+		break;
+	}
+	}
+}
+
+void SceneIntroDuction::Draw()
+{
+	// 動画ハンドルが有効なら描画
+	if(_IntroDuctionMovie != -1)
+	{
+		DrawGraph(0, 0, _IntroDuctionMovie, TRUE);
+	}
+
+	// スキップボタンの描画条件:
+	// - 動画ハンドルが有効
+	// - 動画が「再生中」であること（DxLib の GetMovieStateToGraph() が 1 を返すと仮定）
+	// - まだスキップ操作が行われていないこと（_skip が false）
+	if(_IntroDuctionMovie != -1 && !_skip)
+	{
+		int movieState = GetMovieStateToGraph(_IntroDuctionMovie);
+		// DxLib: 1 = 再生中, 0 = 停止（終了） と想定
+		if(movieState == 1)
+		{
+			DrawGraph(_skipX, _skipY, _cgskip, TRUE);
+		}
+	}
+}

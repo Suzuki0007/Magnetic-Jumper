@@ -1,0 +1,157 @@
+#include <DxLib.h>
+#include "gamemain.h"
+#include "global.h"
+
+
+//コンストラクタ
+Global::Global()
+{
+	_isLoading = 1; // 読み込み中フラグを初期化(1=読み込み中, 0=読み込み完了)
+	_cgBg = LoadGraph("res/UI_LO/loading.png"); // 背景画像のハンドルを初期化
+	loading_gauge[0] = LoadGraph("res/UI_LO/loading_gauge_1.png");
+	loading_gauge[1] = LoadGraph("res/UI_LO/loading_gauge_2.png");
+	loading_gauge[2] = LoadGraph("res/UI_LO/loading_gauge_3.png");
+	loading_gauge[3] = LoadGraph("res/UI_LO/loading_gauge_4.png");
+	for(int i = 0; i < 4; i++)
+	{
+		loading_add[i] = i * -12.5f;
+		count[i] = 0;
+		order[i] = 0;
+	}
+	//_bgm = nullptr;
+	//_se = nullptr;
+	//_voice = nullptr;
+	//_life = nullptr;
+	//_goal = nullptr;
+	//_player = nullptr;
+	//_endingScenario = nullptr;
+	//_openingScenario = nullptr;
+	//_gameover = nullptr;
+	//_gameclear = nullptr;
+	//_stageclear = nullptr;
+	//_gameMain = nullptr;
+}
+
+// デストラクタ
+Global::~Global()
+{
+	DeleteGraph(_cgBg); // 背景画像のハンドルを解放
+}
+
+// 更新処理
+void Global::Process()
+{
+	for(int i = 0; i < 4; i++) 
+	{
+		if((count[i]++ % 6) == 0) 
+		{
+			loading_add[i] += 12.5f;
+			if(order[i] > 0)
+			{
+				order[i]--;
+			}
+		}
+
+		if(loading_add[i] > 100)
+		{
+			loading_add[i] = 12.5f;
+			order[i] = 4;
+		}
+	}
+
+	// 非同期読み込みが完了しているか確認
+	if (IsLoadFinish())
+	{
+		_isLoading = 1; // 読み込み完了フラグを0に設定
+		if(gPad._trg & PAD_INPUT_1)
+		{
+			SceneBase* scene = new SceneGameOpeningScenario();
+			ChangeScene(scene);
+		}
+	}
+}
+
+// 描画処理
+void Global::Draw()
+{
+	// 背景画像の描画
+	DrawGraph(0, 0, _cgBg, TRUE);
+
+	// グローバルデータは読み込み終了しているか？
+	if(gGlobal->IsLoadFinish() != 0) 
+	{
+		if(_isLoading)
+		{
+			// ローディングゲージを描画しない
+			DrawFormatString(500, 600, GetColor(rand() % 256, rand() % 256, rand() % 256), "Push [z] Key!");
+		}
+	}
+	else 
+	{
+		// ローディングゲージを描画
+		DrawFormatString(500, 600, GetColor(255, 255, 255), "Now Loading...(%d)", GetASyncLoadNum());
+		DrawCircleGauge(1920 - 144, 1080 - 123, 100, GetLoading_Gauge(3), true);
+		for(int i = 0; i < 5; i++)
+		{
+			for(int j = 0; j < 5; j++) 
+			{
+				if(i == order[j])
+				{
+					DrawCircleGauge(1920 - 144, 1080 - 123, loading_add[j], GetLoading_Gauge(j), true);
+				}
+			}
+		}
+	}
+}
+
+// 非同期読み込み
+void Global::Load()
+{
+	_openingScenario = new SceneGameOpeningScenario();
+	_gameMain = new SceneGameMain(1); // コンストラクタ内で LoadSceneGameMain が呼ばれる実装ならこれで OK
+	_gameMain = new SceneGameMain(2); // コンストラクタ内で LoadSceneGameMain が呼ばれる実装ならこれで OK
+	_gameMain = new SceneGameMain(3); // コンストラクタ内で LoadSceneGameMain が呼ばれる実装ならこれで OK
+	_life = new Life();
+	_item = new Item(nullptr);
+	_dfloor = new Dfloor();
+	_checkpoint = new CheckPoint();
+	_sitem = new Sitem();
+	_goal = new Goal();
+	_bossstrike = new BossStrike();
+	_enemyslasheffect = new EnemySlashEffect();
+	_enemydeatheffect = new EnemyDeathEffect();
+	_kickeffect = new KickEffect();
+	_jumpeffect = new JumpEffect();
+	_dashingeffect = new DashingEffect();
+	_damageeffect = new DamageEffect();
+	_landingeffect = new LandingEffect();
+	_dasheffect = new Dasheffect(nullptr, 0);
+	_endingScenario = new SceneGameEndingScenario(0);
+	_gameover = new SceneGameOver(0);
+	_gameclear = new SceneGameClear();
+	_stageclear = new SceneGameStageClear(0);
+	_player = new Player(nullptr);
+	_boss3 = new Boss3(nullptr);
+	_boss2 = new Boss2(nullptr);
+	_boss1 = new Boss1(nullptr);
+	_bossBullet = new BossBullet();
+	_bullet = new Bullet();
+	_enemy1NoMove = new Enemy1NoMove(nullptr);
+	_enemy = new Enemy(nullptr);
+	_enemy2 = new Enemy2(nullptr);
+	_launchPad = new LaunchPad();
+	_bgm =  new SoundItemBGM();
+	_se = new SoundItemSE();
+	_voice = new SoundItemVoice();
+}
+
+// 読み込みが完了したかを確認する
+int Global::IsLoadFinish()
+{
+	if(GetASyncLoadNum() > 0)
+	{
+		return 0; // 読み込みが完了していない
+	}
+
+	return 1; // 読み込みが完了した
+}

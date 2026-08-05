@@ -1,0 +1,50 @@
+/*********************************************************************/
+//* \file   scenegamemenu.h
+// * \brief  メニュークラス
+// *
+// * \author 鈴木裕稀
+// * \date   2025/7/22
+ /*********************************************************************/
+
+#pragma once
+#include "scenebase.h"
+#include "sounditemse.h"
+
+class SceneGameMenu :  public SceneBase
+{
+public:
+
+	enum class GameMenu
+	{
+		NONE,
+		RESTART,
+		TITLE,
+		MODE,
+	};
+
+
+	SceneGameMenu();				// コンストラクタ
+	virtual ~SceneGameMenu();		// デストラクタ
+
+	virtual void Input() override;		// 入力処理
+	virtual void Process() override;	// 更新処理
+	virtual void Draw() override;		// 描画処理
+
+	bool IsGameMenu() const { return _isGameMenu; } // メニュー状態かどうかを返す
+	void SetGameMenu(bool isMenu) { _isGameMenu = isMenu; } // メニュー状態を設定する
+
+	GameMenu GetSelectGemeMenu() const { return _selectGameMenu; } // 選択されたメニュー項目を取得
+	void ResetSelect(); //選択をリセット
+
+protected:
+	bool _isGameMenu; // メニュー状態かどうか
+	GameMenu _selectGameMenu; // 選択されたメニュー項目
+
+	int _cgBg;		// 背景画像のID
+	int _cgSelect[3];	// 選択カーソルの画像ID
+	int _cgArrow; // 選択カーソルの画像ID
+	int _select; // 選択されているメニューのインデックス
+	float _itemScale[3];// メニュー項目のスケール
+
+	SoundItemSE* _seCursorMove;   //カーソル移動SE
+};

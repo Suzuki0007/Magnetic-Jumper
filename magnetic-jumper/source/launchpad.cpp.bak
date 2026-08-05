@@ -1,0 +1,187 @@
+#include "launchpad.h"
+#include "mydraw.h"
+#include"gamemain.h"
+
+// コンストラクタ
+LaunchPad::LaunchPad() : CharaBase()
+{
+	_pos = VGet(0, 0, 0);          // 配置座標
+	_rect = { 48, 48, 96, 96 };  // 当たり判定矩形
+	_arrow = 0;						// 向き。上向き
+	_gravity = 0;           // 重力による加速値
+	_playingShot = false;	// 発動アニメ再生中フラグ
+	_frameIndex = 0;// フレームインデックス
+	_tick = 0;// 経過フレーム
+	_frameTicks = 10;// 1コマ表示フレーム数（好みで調整）
+	_drawW = 96;
+	_drawH = 192;
+
+	// 発射台画像の読み込み
+	LoadDivGraph("res/launchpad/LaunchPad.png", 1, 1, 1, 96, 96, &_cgLaunchPad[UP_LAUNCH_PAD]);
+	LoadDivGraph("res/launchpad/LaunchPad_Down.png", 1, 1, 1, 96, 96, &_cgLaunchPad[DOWN_LAUNCH_PAD]);
+	LoadDivGraph("res/launchpad/LaunchPad_L.png", 1, 1, 1, 96, 96, &_cgLaunchPad[LEFT_LAUNCH_PAD]);
+	LoadDivGraph("res/launchpad/LaunchPad_R.png", 1, 1, 1, 96, 96, &_cgLaunchPad[RIGHT_LAUNCH_PAD]);
+
+	_debugViewCollision = 0;	// デバッグ用の当たり判定表示はオフ
+
+	// 画像ロード（存在するパス/拡張子に合わせて調整）
+	_hIdle[0] = LoadGraph("res/Launchpad/Lpad1-2.png");
+	_hIdle[1] = LoadGraph("res/Launchpad/Lpad2-2.png");
+	_hIdle[2] = LoadGraph("res/Launchpad/Lpad3-2.png");
+
+	_hShot[0] = LoadGraph("res/Launchpad/LPadS1.png");
+	_hShot[1] = LoadGraph("res/Launchpad/LPadS2.png");
+	_hShot[2] = LoadGraph("res/Launchpad/LPadS3.png");
+
+	// 描画サイズは通常フレームの1枚目から取得（同サイズ前提）
+	if (_hIdle[0] != -1)
+	{
+		GetGraphSize(_hIdle[0], &_drawW, &_drawH);
+		// 発動SEを準備
+		_seTrigger = new SoundItemSE("res/se/LpadSE.mp3", "SE_LAUNCHPAD");
+		_seTrigger->SetVolume(80); // 0-255 好みで
+	}
+}
+
+// デストラクタ
+LaunchPad::~LaunchPad()
+{
+	if(_seTrigger) {
+		_seTrigger->Stop();
+		_seTrigger = nullptr;
+	}
+	// 発射台画像の解放
+	for (int i = 0; i < CG_LAUNCH_PAD; i++)
+	{
+		if (_cgLaunchPad[i] != -1) // 画像が読み込まれている場合のみ
+		{
+			DeleteGraph(_cgLaunchPad[i]);
+		}
+	}
+	
+	for (int i = 0; i < 3; ++i) 
+	{
+		if (_hIdle[i] != -1) { DeleteGraph(_hIdle[i]); _hIdle[i] = -1; }
+		if (_hShot[i] != -1) { DeleteGraph(_hShot[i]); _hShot[i] = -1; }
+	}
+}
+
+// 入力処理
+void LaunchPad::Input()
+{
+	// 開発用
+	if(gPad._trg & PAD_INPUT_4)
+	{	// [a]キーでコリジョン表示切替
+		_debugViewCollision = 1 - _debugViewCollision;	// 0と1を入れ替える
+	}
+}
+
+// 計算処理
+void LaunchPad::Process()
+{
+	// フレーム進行
+	if (++_tick >= _frameTicks) 
+	{
+		_tick = 0;
+		++_frameIndex;
+
+		if (_playingShot)
+		{
+			// 発動アニメは5コマで終了 → 通常ループへ戻す
+			if (_frameIndex >= 5) 
+			{
+				_playingShot = false;
+				_frameIndex = 0;
+			}
+		}
+		else 
+		{
+			// 平常時は 0..4 ループ
+			if (_frameIndex >= 5) 
+			{
+				_frameIndex = 0;
+			}
+		}
+	}
+}
+
+// 描画処理
+void LaunchPad::Draw(MATRIX mView)
+{	
+	int x, y;
+	switch (_arrow)
+	{
+		case UP_LAUNCH_PAD:
+		{
+			int idx3 = _seq[_frameIndex]; // 0/1/2/1/0
+			int handle = _playingShot ? _hShot[idx3] : _hIdle[idx3];
+			x = static_cast<int>(_pos.x);
+			y = static_cast<int>(_pos.y);
+			VECTOR world = VGet(static_cast<float>(x), static_cast<float>(y), 0.0f);
+			world.x += 32; // 画像の中心位置が基底位置になるので、(0,0)が画像の左上になるように、ワールド座標を計算
+			world.y += 32;
+			MyDrawModiGraph(mView, world, 1.f, 0.f, 96, 192, handle);// 上向き発射台の描画//_cgLaunchPad[UP_LAUNCH_PAD]
+			break;
+		}
+		case DOWN_LAUNCH_PAD:
+		{
+			x = static_cast<int>(_pos.x);
+			y = static_cast<int>(_pos.y);
+			VECTOR world = VGet(static_cast<float>(x), static_cast<float>(y), 0.0f);
+			world.x += 32; // 画像の中心位置が基底位置になるので、(0,0)が画像の左上になるように、ワールド座標を計算
+			world.y += 32;
+			MyDrawModiGraph(mView, world, 1.f, 0.f, 96, 96, _cgLaunchPad[DOWN_LAUNCH_PAD]);// 下向き発射台の描画
+			break;
+		}
+		case LEFT_LAUNCH_PAD:
+		{
+			x = static_cast<int>(_pos.x);
+			y = static_cast<int>(_pos.y);
+			VECTOR world = VGet(static_cast<float>(x), static_cast<float>(y), 0.0f);
+			world.x += 32; // 画像の中心位置が基底位置になるので、(0,0)が画像の左上になるように、ワールド座標を計算
+			world.y += 32;
+			MyDrawModiGraph(mView, world, 1.f, 0.f, 96, 96, _cgLaunchPad[LEFT_LAUNCH_PAD]);// 左向き発射台の描画
+			break;
+		}
+		case RIGHT_LAUNCH_PAD:
+		{
+			x = static_cast<int>(_pos.x);
+			y = static_cast<int>(_pos.y);
+			VECTOR world = VGet(static_cast<float>(x), static_cast<float>(y), 0.0f);
+			world.x += 32; // 画像の中心位置が基底位置になるので、(0,0)が画像の左上になるように、ワールド座標を計算
+			world.y += 32;
+			MyDrawModiGraph(mView, world, 1.f, 0.f, 96, 96, _cgLaunchPad[RIGHT_LAUNCH_PAD]);// 右向き発射台の描画
+			break;
+		}
+		// --- デバッグ用当たり判定描画 ---
+		if(_debugViewCollision != 0)
+		{
+			// ギミックの当たり判定矩形
+			SetDrawBlendMode(DX_BLENDMODE_ALPHA, 128);
+			{
+				MYRECT rc;
+				rc.x = static_cast<int>(_pos.x);
+				rc.y = static_cast<int>(_pos.y);
+				rc.w = _rect.w;
+				rc.h = _rect.h;
+				MyDrawBox(mView, rc.x, rc.y, rc.x + rc.w, rc.y + rc.h, GetColor(0, 255, 0), TRUE);
+			}
+			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		}
+
+	}
+}
+
+void LaunchPad::OnTriggered()
+{
+	// 既に発動アニメ中ならリスタートせず無視（必要ならリスタートに変更可）
+	if (_playingShot) { return; }
+	_playingShot = true;
+	_frameIndex = 0;
+	_tick = 0;
+	if(_seTrigger)
+	{
+		_seTrigger->Stop(); // 念のため停止してから再生
+		_seTrigger->Play();
+	}
+}

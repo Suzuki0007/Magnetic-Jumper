@@ -1,0 +1,29 @@
+#pragma once
+#include "enemybase.h"
+#include "scenegamemain.h"
+
+class SceneGameMain; // 前方宣言
+
+class Enemy2 : public EnemyBase
+{
+public:
+	Enemy2(SceneGameMain* scene);
+	virtual ~Enemy2();
+	virtual void Input() override;		// 入力
+	virtual void Process()override;	// 計算
+	virtual void Draw(MATRIX mView)override;	// 描画
+
+	//auto GetbulletDirX() const { return _dirX; } // 弾の方向ベクトルX成分を取得
+	//auto GetbulletDirY() const { return _dirY; } // 弾の方向ベクトルY成分を取得
+	//void SetbulletDirX(float dirX) { _dirX = dirX; } // 弾の方向ベクトルX成分を設定
+	//void SetbulletDirY(float dirY) { _dirY = dirY; } // 弾の方向ベクトルY成分を設定
+
+	
+
+protected:
+	//float _dirX; // 弾の方向ベクトルX成分
+	//float _dirY; // 弾の方向ベクトルY成分
+
+	SceneGameMain* _scenegamemain; // メンバー変数の追加
+};
+

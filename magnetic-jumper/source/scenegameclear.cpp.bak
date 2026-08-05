@@ -1,0 +1,130 @@
+/*********************************************************************/
+ // * \file   scenegameclear.cpp
+ // * \brief  ゲームクリアクラス
+ // *
+ // * \author 鈴木裕稀
+ // * \date   2025/8/2
+  /*********************************************************************/
+
+#include "DxLib.h"
+#include "gamemain.h"
+#include "sceneinit.h"
+#include "scenegameclear.h"
+
+// コンストラクタ
+SceneGameClear::SceneGameClear()
+{
+	//_soundPlayed = false;								// BGM再生フラグを立てる
+	_step = 0; // ステップの初期化
+	_stopcnt = 0; // ←追加
+	//_pageNo = 0; // 現在のページ番号を初期化
+
+	//_cgBg[0] = LoadGraph("res/ED_LUST.png");		// ゲームクリアの背景画像の読み込み
+
+	_endmovie = OpenMovieToGraph("res/movie/EndCredits.mp4", TRUE); // エンドロール動画の読み込み
+
+	_endDelay = 0; // エンドロールの遅延を初期化
+	//ColorMask(0, 0, 0, 255);		// カラーマスクの設定
+	ColorFadeIn(30);
+	//_bgm = new SoundItemBGM("res/bgm/BGM_ED.mp3", "ending"); // BGMクラスのインスタンスを作成
+}
+
+// デストラクタ
+SceneGameClear::~SceneGameClear()
+{
+	// 背景画像の解放
+	for (int i = 0; i < GAME_CLEAR_MAX; i++)
+	{
+		if (_cgBg[i] != -1) 		// 画像が読み込まれている場合のみ
+		{
+			DeleteGraph(_cgBg[i]); // 背景画像の解放
+		}
+	}
+	// 動画ハンドルが有効なら解放
+	if (_endmovie != -1)
+	{
+		DeleteGraph(_endmovie);
+	}
+}
+
+// 入力処理
+void SceneGameClear::Input()
+{
+	//何もしない
+}
+
+// 更新処理
+void SceneGameClear::Process()
+{
+
+	// 非同期読み込み完了を待ってからBGMを再生する（ロード中はBGMを流さない）
+	if (_bgm && !_soundPlayed)
+	{
+		if (gGlobal != nullptr && gGlobal->IsLoadFinish() != 0)
+		{
+			//_bgm->Play();
+			_soundPlayed = true;
+		}
+	}
+
+	switch (_step)
+	{
+	case 0:
+	{
+		// 動画ハンドルが有効かチェック
+		if (_endmovie != -1)
+		{
+			if (GetMovieStateToGraph(_endmovie) == 0)
+			{
+				PlayMovieToGraph(_endmovie); // エンドロール動画の再生
+			}
+			_endDelay++; // エンドロールの遅延を進める
+			if (_endDelay > 60)
+			{
+				_step++; // ステップを進める
+			}
+		}
+		break;
+	}
+	case 1:
+	{
+		if (GetMovieStateToGraph(_endmovie) == 0)
+		{
+			// フェードアウト中
+			if (IsColorFade() == 0) // フェードアウトが終了したら
+			{
+				_stopcnt = 0; // ステップカウンタを60秒に設定
+				_step++; // ステップを進める
+			}
+		}
+		break;
+	}
+	case 2:
+	{
+		//待機処理
+		_stopcnt++; // ステップカウンタを進める
+		if (_stopcnt >= 60) // 60フレーム経過したら
+		{
+			//_bgm->Stop(); // BGMを停止
+			// タイトルシーンに遷移
+			SceneBase* scene = new SceneInit(); // タイトルシーンを生成
+			ChangeScene(scene); // シーンを変更
+		}
+		break;
+	}
+	}
+}
+
+// 描画処理
+void SceneGameClear::Draw()
+{
+	if (_step >= 0 &&_step <= 1)
+	{
+		// ハンドルが有効で、再生状態なら描画
+		if (_endmovie != -1 && GetMovieStateToGraph(_endmovie) == 1)
+		{
+			DrawGraph(0, 0, _endmovie, TRUE); // エンドロール動画を描画
+		}
+	}
+	//DrawGraph(0, 0, _cgBg[_pageNo], TRUE); // 背景画像を描画
+}

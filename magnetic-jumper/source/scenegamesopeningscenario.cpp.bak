@@ -1,0 +1,264 @@
+/*********************************************************************/
+// * \file   scenegameopeningscenario.cpp
+// * \brief  オープニングシナリオクラス
+// *
+// * \author 鈴木裕稀
+// * \date   2025/7/29
+ /*********************************************************************/
+
+#include <DxLib.h>
+#include "gamepad.h"
+#include "gamemain.h"
+#include "scenegameopeningscenario.h"
+#include "scenegamemain.h"
+
+// コンストラクタ
+SceneGameOpeningScenario::SceneGameOpeningScenario()
+{
+	_cgBg[0] = LoadGraph("res/Opening/OpStory1.png");		// シナリオ1の背景画像の読み込み
+	_cgBg[1] = LoadGraph("res/Opening/OpStory2.png");		// シナリオ2の背景画像の読み込み
+	_cgBg[2] = LoadGraph("res/Opening/OpStory3.png");		// シナリオ3の背景画像の読み込み
+	_cgBg[3] = LoadGraph("res/Opening/OpStory4.png");		// シナリオ4の背景画像の読み込み
+	_cgBg[4] = LoadGraph("res/Opening/OpStory5.png");		// シナリオ5の背景画像の読み込み
+	_cgBg[5] = LoadGraph("res/Opening/OpStory6.png");		// シナリオ6の背景画像の読み込み
+	_cgBg[6] = LoadGraph("res/Opening/OpStory7.png");		// シナリオ7の背景画像の読み込み
+	_cgBg[7] = LoadGraph("res/Opening/OpStory8.png");		// シナリオ8の背景画像の読み込み
+	_cgBg[8] = LoadGraph("res/Opening/OpStory9.png");		// シナリオ9の背景画像の読み込み
+	_cgBg[9] = LoadGraph("res/Opening/OpStory10.png");		// シナリオ10の背景画像の読み込み
+	_cgBg[10] = LoadGraph("res/MisshioStart.png");		// シナリオ21の背景画像の読み込み
+
+	_pageNo = 0; // 現在のページ番号を初期化
+	_step = 0;		// 初期化ステップの初期化
+	_skip = false; // シナリオスキップフラグを初期化
+
+	_scenario4  = new SoundItemOneShot("res/voice/ne-su/PL_Story1.wav", "scenario4"); // シナリオ4のボイスクラスのインスタンスを作成
+	_scenario5  = new SoundItemOneShot("res/voice/nabi/briefing.wav", "scenario5"); // シナリオ5のボイスクラスのインスタンスを作成
+	_scenario6  = new SoundItemOneShot("res/voice/ne-su/PL_talk1.wav", "scenario6"); // シナリオ6のボイスクラスのインスタンスを作成
+	_scenario7  = new SoundItemOneShot("res/voice/nabi/hai.wav", "scenario7"); // シナリオ7のボイスクラスのインスタンスを作成
+	_scenario9  = new SoundItemOneShot("res/voice/nabi/uewo.wav", "scenario9"); // シナリオ9のボイスクラスのインスタンスを作成
+	_scenario10 = new SoundItemOneShot("res/voice/ne-su/PL_Battle.wav", "scenario10"); // シナリオ10のボイスクラスのインスタンスを作成
+	_oneshot	= new SoundItemOneShot("res/voice/MissionSart.wav", "start"); // ボイスクラスのインスタンスを作成
+	_bgm		= new SoundItemBGM("res/bgm/maou_bgm_cyber22.mp3", "opening"); // BGMクラスのインスタンスを作成
+	_se			= new SoundItemSE("res/se/SE_AButton.mp3", "pagebutton"); // SEクラスのインスタンスを作成
+	_soundPlayed = false; // BGM再生フラグを立てる
+
+	for (int i = 0; i < 4; i++) _cgSideAnim[i] = -1;
+	_cgSideAnim[0] = LoadGraph("res/animation/next.png");
+	_cgSideAnim[1] = LoadGraph("res/animation/next2.png");
+	_cgSideAnim[2] = LoadGraph("res/animation/next3.png");
+	_cgSideAnim[3] = LoadGraph("res/animation/next4.png");
+	_sideAnimFrame = 0;
+	_sideAnimCnt = 0;
+	_sideAnimFrameSpan = 10; // 10フレーム毎に切替（調整可）
+	ColorFadeIn(30);
+}
+
+// デストラクタ
+SceneGameOpeningScenario::~SceneGameOpeningScenario()
+{
+	for (int i = 0; i < SCENARIO_MAX; i++)
+	{
+		if(_cgBg[i] != -1)			// 画像が読み込まれている場合のみ
+		{
+			DeleteGraph(_cgBg[i]); // 背景画像の解放
+		}
+	}
+	for (int i = 0; i < 4; i++)
+	{
+		if (_cgSideAnim[i] != -1) { DeleteGraph(_cgSideAnim[i]); _cgSideAnim[i] = -1; }
+	}
+}
+
+// 入力処理
+void SceneGameOpeningScenario::Input()
+{
+	// 何もしない
+}
+
+// 更新処理
+void SceneGameOpeningScenario::Process()
+{
+	// 非同期読み込み完了を待ってからBGMを再生する（ロード中はBGMを流さない）
+	if(_bgm && !_soundPlayed)
+	{
+		if(gGlobal != nullptr && gGlobal->IsLoadFinish() != 0)
+		{
+			_bgm->SetVolume(100); // 0-255（デフォルトは160）
+			_bgm->Play();
+			_soundPlayed = true;
+		}
+	}
+
+	switch(_step)
+	{
+		case 0:
+		{
+			if(_skip)
+			{
+				_step++; // case 3へ
+				return;
+			}
+			else
+			{
+				// ページ送り
+				if(gPad._trg & PAD_INPUT_1)
+				{
+					switch (_pageNo)
+					{
+						case 0:
+						{
+							_se->Play(); // ページ送りSE再生
+							_pageNo++; // 最初のページは自動で進める
+							break;
+						}
+						case 1:
+						{
+							_se->Stop();
+							_se->Play(); // ページ送りSE再生
+							_pageNo++; // 2ページ目は自動で進める
+							break;
+						}
+						case 2:
+						{
+							_se->Stop();
+							_se->Play(); // ページ送りSE再生
+							_scenario4->Play(); // ボイス再生
+							_pageNo++; // 3ページ目は自動で進める
+							break;
+						}
+						case 3:
+						{
+							_se->Stop();
+							_se->Play(); // ページ送りSE再生
+							_scenario4->Stop();
+							_scenario5->Play(); // ボイス再生
+							_pageNo++; // 4ページ目へ
+							break;
+						}
+						case 4:
+						{
+							_se->Stop();
+							_se->Play(); // ページ送りSE再生
+							_scenario5->Stop();
+							_scenario6->Play(); // ボイス再生
+							_pageNo++; // 5ページ目へ
+							break;
+						}
+						case 5:
+						{
+							_se->Stop();
+							_se->Play(); // ページ送りSE再生
+							_scenario6->Stop();
+							_scenario7->Play(); // ボイス再生
+							_pageNo++; // 6ページ目へ
+							break;
+						}
+						case 6:
+						{
+							_se->Stop();
+							_se->Play(); // ページ送りSE再生
+							_scenario7->Stop();
+							_pageNo++; // 7ページ目へ
+							break;
+						}
+						case 7:
+						{
+							_se->Stop();
+							_se->Play(); // ページ送りSE再生
+							_scenario9->Play(); // ボイス再生
+							_pageNo++; // 8ページ目へ
+							break;
+						}
+						case 8:
+						{
+							_se->Stop();
+							_se->Play(); // ページ送りSE再生
+							_scenario9->Stop();
+							_scenario10->Play(); // ボイス再生
+							_pageNo++; // 9ページ目へ
+							break;
+						}
+						case 9:
+						{
+							_se->Stop();
+							_scenario10->Stop();
+							_pageNo++;
+							_step++; // case 1へ
+							break;
+						}
+						break;
+					}
+				}
+			}
+
+			// シナリオスキップ（PAD_INPUT_3）
+			if(gPad._trg & PAD_INPUT_3)
+			{
+				_skip = true; // スキップフラグを立てる
+			}
+
+			break;
+		}
+		case 1:
+		{
+			if(_bgm)
+			{
+				_bgm->Stop(); // BGMを停止
+			}
+			if(gPad._trg & PAD_INPUT_1)
+			{
+				_oneshot->Play(); // ボイス再生
+				_step++;		  // ステップを進める
+			}
+
+			break;
+		}
+		case 2:
+		{
+
+			// フェードアウト終了
+			SceneBase* scene = new SceneGameMain(1);	// ゲームメインシーンの実体を作成
+			ChangeScene(scene);
+
+			break;
+		}
+	}
+	if (_step == 0 && !_skip)
+	{
+		_sideAnimCnt++;
+		if (_sideAnimCnt >= _sideAnimFrameSpan)
+		{
+			_sideAnimCnt = 0;
+			_sideAnimFrame = (_sideAnimFrame + 1) % 4;
+		}
+	}
+}
+
+// 描画処理
+void SceneGameOpeningScenario::Draw()
+{
+	if(_skip) 
+	{
+		DrawGraph(0, 0, _cgBg[10], FALSE); // MissionStart画像を描画
+	}
+	else
+	{
+		DrawGraph(0, 0, _cgBg[_pageNo], FALSE); // 通常シナリオ画像を描画
+	}
+	const int kOpeningLastPage = 10;
+	if (!_skip && _step == 0 && _pageNo < kOpeningLastPage)
+	{
+		int sw, sh;
+		GetScreenState(&sw, &sh, nullptr);
+		int gh = _cgSideAnim[_sideAnimFrame];
+		if (gh != -1)
+		{
+			int w, h;
+			GetGraphSize(gh, &w, &h);
+			int margin = 80;
+			int x = sw - w - margin;
+			int y = sh - h - margin;
+			DrawGraph(x, y, gh, TRUE);
+		}
+	}
+}

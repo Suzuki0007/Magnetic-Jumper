@@ -1,0 +1,176 @@
+#include "charabase.h"
+#include "motiondata.h"
+#include "framedata.h"
+#include "gamemain.h"
+
+//コンストラクタ
+CharaBase::CharaBase()
+{
+	//_type = CHARA_TYPE_NONE;	// キャラタイプはなし
+	_pos = VGet(0, 0, 0);	// 配置座標
+	_rect = { 0, 0, 0, 0 }; // 当たり判定矩形
+	_hp = 0;				// 体力
+	_mp = 0;				// 魔力
+	_maxhp = 0;	// 最大体力
+	_maxmp = 0;	// 最大魔力
+	_arrow = 1;				// 向き。右向き
+	_motId = PT_PLAYER_R_STAND;	// モーションID。初期はなし
+	_motcnt = 0;			// モーションカウンタ。0から
+	_animcnt = 0;			// アニメーションカウンタ。0から
+	_useGravity = 1;		// 重力処理をするなら1, 落ちないなら0
+	_gravity = 0;			// 重力による加速値
+	_stand = 0;			// 床に立っているなら1, 立っていないなら0
+	_use = false;			// 使用中なら1, 使用していないなら0
+	_debugViewCollision = 0;	// デバッグ用の当たり判定表示はオフ
+
+	_dirX = 0.0f;
+	_dirY = 0.0f;
+	_useDirection = false;
+
+	_seAttack = nullptr;
+	_seDamage = nullptr;
+	_seJump = nullptr;
+	_seLanding = nullptr;
+	_seDash = nullptr;
+
+	_jumpSEPlayed = false;
+
+	_isCursor = false;
+}
+
+//デストラクタ
+CharaBase::~CharaBase()
+{
+	if (_seAttack)
+	{
+		_seAttack->Stop();
+		gSndServer.Del(_seAttack);
+	}
+	if (_seDamage)
+	{
+		_seDamage->Stop();
+		gSndServer.Del(_seDamage);
+	}
+	if (_seJump)
+	{
+		_seJump->Stop();
+		gSndServer.Del(_seJump);
+	}
+	if (_seLanding)
+	{
+		_seLanding->Stop();
+		gSndServer.Del(_seLanding);
+	}
+	if (_seDash)
+	{
+		_seDash->Stop();
+		gSndServer.Del(_seDash);
+	}
+}
+
+// 入力
+void CharaBase::Input()
+{
+	// 基底クラスでは何もしない
+}
+
+// 計算
+void CharaBase::Process()
+{
+	// 基底クラスでは何もしない
+}
+
+// 描画
+void CharaBase::Draw(MATRIX mView)
+{
+	// 基底クラスでは何もしない
+}
+
+void CharaBase::ChangeMotion(int motion) 
+{
+	if (_motId != motion)
+	{
+		_motId = motion;
+		_motcnt = 0;
+		_animcnt = 0;
+	}
+}
+
+// tblFrame[] の配列番号を、frameIdで調べる
+int CharaBase::SearchFrame(int frameId)
+{
+	int n = 0;
+	while (tblFrame[n].frameId != -1)
+	{
+		if (tblFrame[n].frameId == frameId)
+		{
+			// 見つかった。[n]が配列番号
+			return n;
+		}
+		n++;
+	}
+	// 見つからなかった（本来来てはいけない）
+	return -1;
+}
+
+
+MYRECT CharaBase::GetHitRectFromFrame(int frameId, int hitrectIndex, int cx, int cy, int mirror_lr)
+{
+	MYRECT rc = { 0, 0, 0, 0 };
+	int type = tblFrame[frameId].hit[hitrectIndex].type;
+	if (type != PLAYER_HITRECT_TYPE_NONE)
+	{
+		int x, y, w, h;
+		w = tblFrame[frameId].hit[hitrectIndex].hw;
+		h = tblFrame[frameId].hit[hitrectIndex].hh;
+		if (mirror_lr == 0)
+		{
+			x = cx - tblFrame[frameId].cx;
+			y = cy - tblFrame[frameId].cy;
+			x = x + tblFrame[frameId].hit[hitrectIndex].hx;
+			y = y + tblFrame[frameId].hit[hitrectIndex].hy;
+		}
+		else
+		{
+			x = cx - (tblFrame[frameId].w - tblFrame[frameId].cx);
+			y = cy - tblFrame[frameId].cy;
+			x = x + (tblFrame[frameId].w - tblFrame[frameId].hit[hitrectIndex].hx) - w;
+			y = y + tblFrame[frameId].hit[hitrectIndex].hy;
+		}
+		rc.x = x;
+		rc.y = y;
+		rc.w = w;
+		rc.h = h;
+	}
+	return rc;
+}
+
+// キャラの地形/キャラ当たり判定を取り出す
+MYRECT CharaBase::GetHitRectFromChara()
+{
+	MYRECT rc = { 0, 0, 0, 0 };
+
+	rc.w = _rect.w;
+	rc.h = _rect.h;
+	rc.x = static_cast<int>(_pos.x + _rect.x);
+	rc.y = static_cast<int>(_pos.y + _rect.y);
+
+	return rc;
+}
+
+void CharaBase::SetBullet(float x, float y, int arrow)
+{
+	_arrow = arrow; // 向きを設定
+	_use = true; // 使用中にする
+	_pos.x = x; // X座標を設定
+	_pos.y = y; // Y座標を設定
+	_useDirection = false; // 方向ベクトルを使用しない
+}
+
+void CharaBase::SetDirection(float dirX, float dirY)
+{
+	// 方向ベクトルを設定
+	_dirX = dirX;
+	_dirY = dirY;
+	_useDirection = true; // 方向ベクトルを使用する
+}

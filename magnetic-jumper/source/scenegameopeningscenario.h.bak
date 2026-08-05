@@ -1,0 +1,45 @@
+/*********************************************************************/
+// * \file   scenegameopscenario.h
+// * \brief  オープニングクラス
+// *
+// * \author 鈴木裕稀
+// * \date   2025/7/22
+ /*********************************************************************/
+#pragma once
+#include "scenebase.h"
+#include "sounditemoneshot.h"
+#include "sounditembgm.h"
+
+
+namespace
+{
+	const int SCENARIO_MAX = 11; // シナリオの最大数
+}
+
+class SceneGameOpeningScenario : public SceneBase
+{
+public:
+
+	SceneGameOpeningScenario();				// コンストラクタ
+	virtual ~SceneGameOpeningScenario();		// デストラクタ
+
+	virtual void Input() override;		// 入力処理
+	virtual void Process() override;	// 更新処理
+	virtual void Draw() override;		// 描画処理
+
+protected:
+	int _cgBg[SCENARIO_MAX];	// 背景画像のID
+
+	SoundItemOneShot* _scenario4; // シナリオ4のボイス
+	SoundItemOneShot* _scenario5; // シナリオ5のボイス
+	SoundItemOneShot* _scenario6; // シナリオ6のボイス
+	SoundItemOneShot* _scenario7; // シナリオ7のボイス
+	SoundItemOneShot* _scenario9; // シナリオ9のボイス
+	SoundItemOneShot* _scenario10; // シナリオ10のボイス
+
+	int _cgSideAnim[4];      // 右端アニメ画像
+	int _sideAnimFrame;      // 現在フレーム(0-3)
+	int _sideAnimCnt;        // 経過カウンタ
+	int _sideAnimFrameSpan;  // 1フレーム表示継続フレーム数
+};
+

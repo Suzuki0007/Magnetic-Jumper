@@ -1,0 +1,13 @@
+#pragma once
+#include "effect.h"
+
+class DamageEffect : public Effect
+{
+public:
+	DamageEffect();			// コンストラクタ
+	virtual ~DamageEffect();	// デストラクタ
+
+	virtual void Process() override;	// 計算
+	virtual void Draw() ;	// 描画
+};
+

@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="source\boss2.h" />
+    <ClInclude Include="source\boss3.h" />
+    <ClInclude Include="source\bossbase.h" />
+    <ClInclude Include="source\bossbullet.h" />
+    <ClInclude Include="source\bossstrike.h" />
+    <ClInclude Include="source\bullet.h" />
+    <ClInclude Include="source\camera.h" />
+    <ClInclude Include="source\charabase.h" />
+    <ClInclude Include="source\checkpoint.h" />
+    <ClInclude Include="source\damageeffect.h" />
+    <ClInclude Include="source\dasheffect.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="source\dashingeffect.h" />
+    <ClInclude Include="source\dfloor.h" />
+    <ClInclude Include="source\effect.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="source\enemy.h" />
+    <ClInclude Include="source\enemy1nomove.h" />
+    <ClInclude Include="source\enemy2.h" />
+    <ClInclude Include="source\boss1.h" />
+    <ClInclude Include="source\enemybase.h" />
+    <ClInclude Include="source\enemydeatheffect.h" />
+    <ClInclude Include="source\enemyslasheffect.h" />
+    <ClInclude Include="source\fps.h" />
+    <ClInclude Include="source\framedata.h" />
+    <ClInclude Include="source\gamemain.h" />
+    <ClInclude Include="source\gamepad.h" />
+    <ClInclude Include="source\global.h" />
+    <ClInclude Include="source\goal.h" />
+    <ClInclude Include="source\item.h" />
+    <ClInclude Include="source\jumpeffect.h" />
+    <ClInclude Include="source\kickeffect.h" />
+    <ClInclude Include="source\landingeffect.h" />
+    <ClInclude Include="source\launchpad.h" />
+    <ClInclude Include="source\life.h" />
+    <ClInclude Include="source\lifeeffect.h" />
+    <ClInclude Include="source\mapdata.h" />
+    <ClInclude Include="source\motiondata.h" />
+    <ClInclude Include="source\mydraw.h" />
+    <ClInclude Include="source\mymath.h" />
+    <ClInclude Include="source\player.h" />
+    <ClInclude Include="source\scenebase.h" />
+    <ClInclude Include="source\scenegameclear.h" />
+    <ClInclude Include="source\scenegameendingscenario.h" />
+    <ClInclude Include="source\scenegamemain.h" />
+    <ClInclude Include="source\scenegamemenu.h" />
+    <ClInclude Include="source\scenegamemiddlescenario.h" />
+    <ClInclude Include="source\scenegameopeningscenario.h" />
+    <ClInclude Include="source\scenegametitle.h" />
+    <ClInclude Include="source\scenegameUI.h" />
+    <ClInclude Include="source\scenegamestageclear.h" />
+    <ClInclude Include="source\sceneinit.h" />
+    <ClInclude Include="source\sceneintroduction.h" />
+    <ClInclude Include="source\scenesound.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="source\sceneteamlogo.h" />
+    <ClInclude Include="source\sItem.h" />
+    <ClInclude Include="source\sitemeffect.h" />
+    <ClInclude Include="source\sounditembase.h" />
+    <ClInclude Include="source\sounditembgm.h" />
+    <ClInclude Include="source\sounditemoneshot.h" />
+    <ClInclude Include="source\sounditemse.h" />
+    <ClInclude Include="source\sounditemstatic.h" />
+    <ClInclude Include="source\sounditemstream.h" />
+    <ClInclude Include="source\sounditemvoice.h" />
+    <ClInclude Include="source\soundserver.h" />
+    <ClInclude Include="source\TiledJson.h" />
+    <ClInclude Include="source\TiledLayer.h" />
+    <ClInclude Include="source\TiledMap.h" />
+    <ClInclude Include="source\TiledObject.h" />
+    <ClInclude Include="source\TiledTileset.h" />
+    <ClInclude Include="source\winmain.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="source\boss2.cpp" />
+    <ClCompile Include="source\boss3.cpp" />
+    <ClCompile Include="source\bossbase.cpp" />
+    <ClCompile Include="source\bossbullet.cpp" />
+    <ClCompile Include="source\bossstrike.cpp" />
+    <ClCompile Include="source\bullet.cpp" />
+    <ClCompile Include="source\camera.cpp" />
+    <ClCompile Include="source\charabase.cpp" />
+    <ClCompile Include="source\checkpoint.cpp" />
+    <ClCompile Include="source\damageeffect.cpp" />
+    <ClCompile Include="source\dasheffect.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="source\dashingeffect.cpp" />
+    <ClCompile Include="source\dfloor.cpp" />
+    <ClCompile Include="source\effect.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="source\enemy.cpp" />
+    <ClCompile Include="source\enemy1nomove.cpp" />
+    <ClCompile Include="source\enemy2.cpp" />
+    <ClCompile Include="source\boss1.cpp" />
+    <ClCompile Include="source\enemybase.cpp" />
+    <ClCompile Include="source\enemydeatheffect.cpp" />
+    <ClCompile Include="source\enemyslasheffect.cpp" />
+    <ClCompile Include="source\fps.cpp" />
+    <ClCompile Include="source\framedata.cpp" />
+    <ClCompile Include="source\gamemain.cpp" />
+    <ClCompile Include="source\gamepad.cpp" />
+    <ClCompile Include="source\global.cpp" />
+    <ClCompile Include="source\goal.cpp" />
+    <ClCompile Include="source\item.cpp" />
+    <ClCompile Include="source\jumpeffect.cpp" />
+    <ClCompile Include="source\kickeffect.cpp" />
+    <ClCompile Include="source\landingeffect.cpp" />
+    <ClCompile Include="source\launchpad.cpp" />
+    <ClCompile Include="source\life.cpp" />
+    <ClCompile Include="source\lifeeffect.cpp" />
+    <ClCompile Include="source\mapdata.cpp" />
+    <ClCompile Include="source\motiondata.cpp" />
+    <ClCompile Include="source\mydraw.cpp" />
+    <ClCompile Include="source\mymath.cpp" />
+    <ClCompile Include="source\player.cpp" />
+    <ClCompile Include="source\scenebase.cpp" />
+    <ClCompile Include="source\scenegameclear.cpp" />
+    <ClCompile Include="source\scenegameendingscenario.cpp" />
+    <ClCompile Include="source\scenegamemain.cpp" />
+    <ClCompile Include="source\scenegamemainchara.cpp" />
+    <ClCompile Include="source\scenegamemaincollision.cpp" />
+    <ClCompile Include="source\scenegamemaineffect.cpp" />
+    <ClCompile Include="source\scenegamemaineventbox.cpp" />
+    <ClCompile Include="source\scenegamemainsearch.cpp" />
+    <ClCompile Include="source\scenegamemenu.cpp" />
+    <ClCompile Include="source\scenegamemiddlescenario.cpp" />
+    <ClCompile Include="source\scenegamesopeningscenario.cpp" />
+    <ClCompile Include="source\scenegametitle.cpp" />
+    <ClCompile Include="source\scenegameUI.cpp" />
+    <ClCompile Include="source\scenegamestageclear.cpp" />
+    <ClCompile Include="source\sceneinit.cpp" />
+    <ClCompile Include="source\sceneintroduction.cpp" />
+    <ClCompile Include="source\scenesound.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="source\sceneteamlogo.cpp" />
+    <ClCompile Include="source\sItem.cpp" />
+    <ClCompile Include="source\sitemeffect.cpp" />
+    <ClCompile Include="source\sounditembase.cpp" />
+    <ClCompile Include="source\sounditembgm.cpp" />
+    <ClCompile Include="source\sounditemoneshot.cpp" />
+    <ClCompile Include="source\sounditemse.cpp" />
+    <ClCompile Include="source\sounditemstatic.cpp" />
+    <ClCompile Include="source\sounditemstream.cpp" />
+    <ClCompile Include="source\sounditemvoice.cpp" />
+    <ClCompile Include="source\soundserver.cpp" />
+    <ClCompile Include="source\TiledJson.cpp" />
+    <ClCompile Include="source\winmain.cpp" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{74329fc7-bc08-4b09-8b2f-866356f0c3b2}</ProjectGuid>
+    <RootNamespace>magneticjumper</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)DxLib;$(ProjectDir)source;$(ProjectDir)source/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)DxLib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)DxLib;$(ProjectDir)source;$(ProjectDir)source/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)DxLib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)DxLib;$(ProjectDir)source;$(ProjectDir)source/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)DxLib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)DxLib;$(ProjectDir)source;$(ProjectDir)source/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)DxLib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

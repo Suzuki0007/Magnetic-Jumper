@@ -1,0 +1,18 @@
+#pragma once
+#include "charabase.h"
+
+class Dfloor :public CharaBase
+{
+public:
+
+    Dfloor();             // ← コンストラクタ宣言
+    virtual ~Dfloor();       // デストラクタ
+
+    virtual void Input()override ;		     // 入力
+    virtual void Process()override;          // 計算
+    virtual void Draw(MATRIX mView)override; // 描画
+
+protected:
+    int _cgDlfoor;     //画像
+};
+
